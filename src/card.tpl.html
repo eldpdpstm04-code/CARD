@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#0B1622">
+<meta name="format-detection" content="telephone=yes">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<style>
+@font-face{font-family:'CardSans';src:url(data:font/woff2;base64,{{FONT_SANS}}) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'CardSerif';src:url(data:font/woff2;base64,{{FONT_SERIF}}) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:18px 14px 30px;min-height:100vh;
+  background:
+    radial-gradient(130% 55% at 50% -8%,rgba(201,169,110,.20),rgba(201,169,110,0) 60%),
+    radial-gradient(80% 45% at 100% 102%,rgba(28,58,88,.55),rgba(7,16,25,0) 62%),
+    #070F18;
+  color:#F2EDE2;
+  font-family:'CardSans',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  word-break:keep-all;-webkit-tap-highlight-color:transparent;
+}
+a{color:inherit}
+.stage{display:flex;justify-content:center;align-items:flex-start}
+
+/* ── 명함 본체 ───────────────────────────────────────────── */
+.sheet{
+  --pad-x:20px;--pad-y:24px;
+  position:relative;width:100%;max-width:432px;
+  padding:var(--pad-y) var(--pad-x) 20px;border-radius:26px;
+  background:linear-gradient(166deg,#162C44 0%,#0F2135 44%,#0A1624 100%);
+  box-shadow:0 26px 60px -26px rgba(0,0,0,.85),0 0 0 1px rgba(201,169,110,.30),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.sheet::before{
+  content:'';position:absolute;inset:9px;border-radius:19px;
+  border:1px solid rgba(201,169,110,.14);pointer-events:none;
+}
+
+/* 상동역 전용: 최상단 골드 배지 */
+.ribbon{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:calc(var(--pad-y) * -1) calc(var(--pad-x) * -1) 18px;
+  padding:12px var(--pad-x);border-radius:26px 26px 0 0;
+  background:linear-gradient(135deg,#EBDAB8,#CFAF77 55%,#C19D5B);
+  color:#14273C;font-size:12px;font-weight:800;letter-spacing:.04em;
+}
+.ribbon .dot{width:7px;height:7px;border-radius:50%;background:#14273C;box-shadow:0 0 0 3px rgba(20,39,60,.18);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── 브랜드 ─────────────────────────────────────────────── */
+.brand{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:14px;border-bottom:1px solid rgba(201,169,110,.16);
+}
+.brand-mark{display:inline-flex;align-items:baseline;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.13em}
+.brand-mark .mk{color:#C9A96E}
+.brand-mark .mk2{color:#F3E7CD;margin-left:-.13em}
+.brand-sub{font-size:10.5px;letter-spacing:.05em;color:rgba(222,206,175,.55);text-align:right}
+
+/* ── 이름 · 소개 ─────────────────────────────────────────── */
+.profile{padding:22px 0 2px}
+.name{
+  margin:0;display:flex;align-items:flex-end;gap:9px;
+  font-family:'CardSerif','CardSans',serif;font-weight:400;
+  font-size:40px;line-height:1.05;letter-spacing:.01em;color:#F2E6CC;
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .name .nm{
+    background:linear-gradient(118deg,#F8EEDA,#E0C89E 60%,#C9A96E);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+}
+.name .role{
+  font-family:'CardSans',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.14em;
+  color:#D8BE8C;border:1px solid rgba(201,169,110,.42);border-radius:8px;
+  padding:4px 7px 3px;margin-bottom:7px;
+}
+.tagline{margin:11px 0 0;font-size:13.5px;line-height:1.7;color:rgba(226,214,193,.74);letter-spacing:.005em}
+.tagline b{color:#E7D6B4;font-weight:600}
+
+/* ── 원터치 버튼 3종 ─────────────────────────────────────── */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 4px}
+.act{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:13px 6px 11px;border-radius:15px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(201,169,110,.20);
+  color:#EFE3C9;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.01em;
+  text-decoration:none;cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+  -webkit-appearance:none;appearance:none;
+}
+.act:hover{border-color:rgba(201,169,110,.5);background:rgba(255,255,255,.075)}
+.act:active{transform:scale(.97)}
+.act--gold{
+  background:linear-gradient(135deg,#EDDCBB,#D2B37F 60%,#C3A05E);
+  border-color:transparent;color:#152A40;
+  box-shadow:0 10px 22px -12px rgba(201,169,110,.9);
+}
+.act--gold:hover{background:linear-gradient(135deg,#F2E4C8,#D9BC8B 60%,#C9A76A)}
+.ic{width:20px;height:20px;flex:0 0 auto}
+.ic--sm{width:15px;height:15px}
+
+/* ── 연락처 2개 ─────────────────────────────────────────── */
+.contacts{list-style:none;margin:12px 0 0;padding:0}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07)}
+.ct-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ct-label{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:rgba(201,169,110,.8)}
+.ct-num{font-size:17.5px;font-weight:600;letter-spacing:.01em;color:#F5EFE3;text-decoration:none;font-variant-numeric:tabular-nums}
+.ct-num:hover{color:#E7D6B4}
+.ct-tools{display:flex;gap:7px;flex:0 0 auto}
+.tool{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+  border:1px solid rgba(201,169,110,.24);background:rgba(201,169,110,.07);color:#E2CFA7;
+  transition:background .18s ease,border-color .18s ease;
+}
+.tool:hover{background:rgba(201,169,110,.17);border-color:rgba(201,169,110,.5)}
+.tool .ic{width:17px;height:17px}
+
+/* ── 진행 현장 카드 ──────────────────────────────────────── */
+.site{
+  position:relative;margin-top:18px;padding:16px 15px 15px;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(201,169,110,.26);
+  background:linear-gradient(168deg,rgba(28,50,74,.92),rgba(11,24,38,.92));
+}
+.site::after{
+  content:'';position:absolute;top:-45%;left:-10%;width:120%;height:110%;pointer-events:none;
+  background:radial-gradient(60% 60% at 50% 45%,rgba(201,169,110,.16),transparent 70%);
+}
+.site-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.site-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  background:linear-gradient(135deg,#EBD9B6,#CBAA70);color:#12263B;
+  font-size:10.5px;font-weight:800;letter-spacing:.09em;
+}
+.site-where{font-size:10.5px;letter-spacing:.04em;color:rgba(226,214,193,.6)}
+.site-logo{position:relative;display:block;width:126px;height:auto;margin:13px auto 9px}
+.site-name{
+  position:relative;margin:0;text-align:center;
+  font-family:'CardSerif','CardSans',serif;font-weight:400;font-size:20px;line-height:1.35;
+  letter-spacing:.005em;color:#F4EAD6;
+}
+.facts{position:relative;margin:14px 0 15px;padding:0}
+.facts > div{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed rgba(201,169,110,.20)}
+.facts > div:first-child{border-top:0;padding-top:0}
+.facts dt{flex:0 0 40px;font-size:10.5px;font-weight:600;letter-spacing:.12em;color:rgba(201,169,110,.82)}
+.facts dd{margin:0;font-size:13.5px;line-height:1.5;color:#EDE4D4}
+.facts dd .sub{font-size:12px;color:rgba(226,214,193,.66)}
+.site-acts{position:relative;display:grid;gap:8px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:14px;
+  font-size:13.5px;font-weight:700;letter-spacing:.01em;text-decoration:none;
+  transition:transform .18s ease,filter .18s ease,background .18s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn--gold{background:linear-gradient(135deg,#EDDCBB,#D2B37F 58%,#C3A05E);color:#152A40;box-shadow:0 12px 24px -14px rgba(201,169,110,.95)}
+.btn--gold:hover{filter:brightness(1.05)}
+.btn--line{border:1px solid rgba(201,169,110,.42);color:#F0E2C4;background:rgba(201,169,110,.06)}
+.btn--line:hover{background:rgba(201,169,110,.14)}
+
+/* ── 유튜브 채널 ────────────────────────────────────────── */
+.channel{
+  display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px 13px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);
+  text-decoration:none;transition:border-color .18s ease,background .18s ease;
+}
+.channel:hover{border-color:rgba(201,169,110,.4);background:rgba(255,255,255,.06)}
+.ch-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(201,169,110,.12);color:#E2CFA7}
+.ch-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ch-tx b{font-size:13.5px;font-weight:600;color:#F1E8D8}
+.ch-tx small{font-size:11px;color:rgba(226,214,193,.55)}
+.ch-go{margin-left:auto;color:rgba(201,169,110,.8)}
+
+/* ── 푸터 ───────────────────────────────────────────────── */
+.foot{margin-top:16px;padding-top:13px;border-top:1px solid rgba(201,169,110,.14);text-align:center}
+.foot p{margin:0;font-size:10.5px;letter-spacing:.02em;line-height:1.7;color:rgba(214,204,188,.52)}
+
+/* ── 안내 토스트 ────────────────────────────────────────── */
+.toast{
+  position:fixed;left:14px;right:14px;bottom:22px;z-index:50;margin:0 auto;max-width:360px;
+  transform:translateY(14px);opacity:0;pointer-events:none;
+  padding:11px 16px;border-radius:999px;text-align:center;
+  background:#12263A;border:1px solid rgba(201,169,110,.5);color:#F2E6CC;
+  font-size:12.5px;line-height:1.45;box-shadow:0 16px 40px -18px #000;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.on{opacity:1;transform:translateY(0)}
+
+/* ── 데스크톱 ───────────────────────────────────────────── */
+@media (min-width:900px){
+  body{padding:44px 24px}
+  .stage{min-height:calc(100vh - 88px);align-items:center}
+  .sheet{--pad-x:26px;--pad-y:28px;max-width:452px;padding-bottom:24px}
+  .name{font-size:44px}
+  .site-logo{width:136px}
+  .site-name{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <main class="sheet" id="card">
+
+    <!--#IF SANGDONG-->
+    <div class="ribbon"><span class="dot"></span>분양 중 · 상동역 롯데캐슬 시그니처</div>
+    <!--#ENDIF-->
+
+    <header class="brand">
+      <a class="brand-mark" href="#card" aria-label="분양홈플릭스"><span class="mk">분양</span><span class="mk2">홈플릭스</span></a>
+      <span class="brand-sub">부동산 분양대행 · 소유팩토리</span>
+    </header>
+
+    <section class="profile">
+      <h1 class="name"><span class="nm">소지훈</span><span class="role">팀장</span></h1>
+      <p class="tagline">7호선 상동역 <b>롯데캐슬 시그니처</b><br>분양 상담 · 방문예약 안내</p>
+    </section>
+
+    <nav class="acts" aria-label="빠른 연락">
+      <a class="act act--gold" href="tel:01077279915">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.6 1.6 0 0 1-1.8 1.6 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A1.6 1.6 0 0 1 3.3 2H6a1.6 1.6 0 0 1 1.6 1.4c.1.9.4 1.8.7 2.6a1.6 1.6 0 0 1-.4 1.7L6.7 8.9a15.6 15.6 0 0 0 6 6l1.2-1.2a1.6 1.6 0 0 1 1.7-.4c.8.3 1.7.6 2.6.7A1.6 1.6 0 0 1 21 16.9z"/></svg>
+        <span>전화</span>
+      </a>
+      <a class="act" href="sms:01077279915">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 20.5l1.5-4.5a8.4 8.4 0 0 1-.9-3.8 8.4 8.4 0 0 1 8.4-8.4 8.4 8.4 0 0 1 9 8.2z"/></svg>
+        <span>문자</span>
+      </a>
+      <button class="act" type="button" id="vcard">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8.5 9.5 12 13l3.5-3.5"/><path d="M4.5 17.5v1A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>
+        <span>연락처 저장</span>
+      </button>
+    </nav>
+
+    <ul class="contacts">
+      <li class="contact">
+        <div class="ct-main">
+          <span class="ct-label">휴대폰</span>
+          <a class="ct-num" href="tel:01077279915">010-7727-9915</a>
+        </div>
+        <div class="ct-tools">
+          <a class="tool" href="tel:01077279915" aria-label="휴대폰으로 전화하기">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.6 1.6 0 0 1-1.8 1.6 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A1.6 1.6 0 0 1 3.3 2H6a1.6 1.6 0 0 1 1.6 1.4c.1.9.4 1.8.7 2.6a1.6 1.6 0 0 1-.4 1.7L6.7 8.9a15.6 15.6 0 0 0 6 6l1.2-1.2a1.6 1.6 0 0 1 1.7-.4c.8.3 1.7.6 2.6.7A1.6 1.6 0 0 1 21 16.9z"/></svg>
+          </a>
+          <a class="tool" href="sms:01077279915" aria-label="휴대폰으로 문자 보내기">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 20.5l1.5-4.5a8.4 8.4 0 0 1-.9-3.8 8.4 8.4 0 0 1 8.4-8.4 8.4 8.4 0 0 1 9 8.2z"/></svg>
+          </a>
+        </div>
+      </li>
+      <li class="contact">
+        <div class="ct-main">
+          <span class="ct-label">현장 대표</span>
+          <a class="ct-num" href="tel:16682927">1668-2927</a>
+        </div>
+        <div class="ct-tools">
+          <a class="tool" href="tel:16682927" aria-label="현장 대표번호로 전화하기">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.6 1.6 0 0 1-1.8 1.6 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A1.6 1.6 0 0 1 3.3 2H6a1.6 1.6 0 0 1 1.6 1.4c.1.9.4 1.8.7 2.6a1.6 1.6 0 0 1-.4 1.7L6.7 8.9a15.6 15.6 0 0 0 6 6l1.2-1.2a1.6 1.6 0 0 1 1.7-.4c.8.3 1.7.6 2.6.7A1.6 1.6 0 0 1 21 16.9z"/></svg>
+          </a>
+          <a class="tool" href="sms:16682927" aria-label="현장 대표번호로 문자 보내기">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 20.5l1.5-4.5a8.4 8.4 0 0 1-.9-3.8 8.4 8.4 0 0 1 8.4-8.4 8.4 8.4 0 0 1 9 8.2z"/></svg>
+          </a>
+        </div>
+      </li>
+    </ul>
+
+    <section class="site" aria-label="진행 중인 현장">
+      <div class="site-top">
+        <span class="site-tag">{{SITE_TAG}}</span>
+        <span class="site-where">경기도 부천 · 상동역</span>
+      </div>
+      <img class="site-logo" src="{{LOGO}}" alt="롯데캐슬 LOTTE CASTLE" width="126" height="66" decoding="async">
+      <h2 class="site-name">상동역 롯데캐슬 시그니처</h2>
+      <dl class="facts">
+        <div><dt>입지</dt><dd>7호선 상동역 1번 출구 초역세권</dd></div>
+        <div><dt>규모</dt><dd>총 1,859세대</dd></div>
+        <div><dt>계약금</dt><dd>5% <span class="sub">(1차 1,000만 원)</span></dd></div>
+      </dl>
+      <div class="site-acts">
+        <a class="btn btn--gold" data-site-link href="http://sangdong.bunyanghomeflix.kr/" target="_blank" rel="noopener">현장 홈페이지 보기
+          <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19V8.1A1.6 1.6 0 0 1 5.6 6.5H10"/></svg>
+        </a>
+        <a class="btn btn--line" href="tel:16682927">
+          <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.6 1.6 0 0 1-1.8 1.6 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A1.6 1.6 0 0 1 3.3 2H6a1.6 1.6 0 0 1 1.6 1.4c.1.9.4 1.8.7 2.6a1.6 1.6 0 0 1-.4 1.7L6.7 8.9a15.6 15.6 0 0 0 6 6l1.2-1.2a1.6 1.6 0 0 1 1.7-.4c.8.3 1.7.6 2.6.7A1.6 1.6 0 0 1 21 16.9z"/></svg>
+          전화문의 1668-2927
+        </a>
+      </div>
+    </section>
+
+    <a class="channel" data-yt-link href="https://youtube.com/channel/UCKT2OY9xnWJNJCV1qqiMGww" target="_blank" rel="noopener">
+      <span class="ch-ic">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1z"/></svg>
+      </span>
+      <span class="ch-tx"><b>유튜브 분양홈플릭스</b><small>현장 리뷰 · 쇼츠로 미리 보기</small></span>
+      <svg class="ic ic--sm ch-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <footer class="foot">
+      <p>소유팩토리 | 대표 소지훈 | 사업자등록번호 761-29-01819</p>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ── 설정값 ── 주소가 바뀌면 이 블록만 고치면 됩니다 ──────────────── */
+const CARD = {
+  siteUrl:    'http://sangdong.bunyanghomeflix.kr/',   // 현장 홈페이지 (https 전환 시 여기만 교체)
+  cardUrl:    'https://card.bunyanghomeflix.kr{{CARD_PATH}}',
+  youtubeUrl: 'https://youtube.com/channel/UCKT2OY9xnWJNJCV1qqiMGww',
+  name:  '소지훈 팀장',
+  org:   '분양홈플릭스',
+  dept:  '소유팩토리',
+  title: '팀장',
+  mobile: '010-7727-9915',
+  office: '1668-2927',
+  file:  '소지훈_팀장_분양홈플릭스.vcf'
+};
+/* ──────────────────────────────────────────────────────────────── */
+
+document.querySelectorAll('[data-site-link]').forEach(function (a) { a.href = CARD.siteUrl; });
+document.querySelectorAll('[data-yt-link]').forEach(function (a) { a.href = CARD.youtubeUrl; });
+
+function vcardText() {
+  var crlf = '\r\n';
+  return [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:소;지훈;;;',
+    'FN:' + CARD.name,
+    'ORG:' + CARD.org + ';' + CARD.dept,
+    'TITLE:' + CARD.title,
+    'TEL;TYPE=CELL,VOICE:' + CARD.mobile,
+    'TEL;TYPE=WORK,VOICE:' + CARD.office,
+    'URL:' + CARD.youtubeUrl,
+    'URL:' + CARD.cardUrl,
+    'REV:' + new Date().toISOString().replace(/\.\d{3}/, ''),
+    'END:VCARD'
+  ].join(crlf) + crlf;
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('on');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function () { t.classList.remove('on'); }, 3600);
+}
+
+document.getElementById('vcard').addEventListener('click', function () {
+  var blob = new Blob([vcardText()], { type: 'text/vcard;charset=utf-8' });
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement('a');
+  a.href = url;
+  a.download = CARD.file;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  showToast('연락처 파일을 저장했습니다<br>내려받은 파일을 열어 추가하세요');
+});
+
+window.__CARD = CARD;
+</script>
+</body>
+</html>
