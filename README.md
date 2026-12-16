@@ -34,8 +34,8 @@ LD_LIBRARY_PATH=/workspace/work/root/usr/lib/x86_64-linux-gnu \
 - **공유 썸네일** — `image/og.tpl.html` 수정 후 `image/build_images.py` 실행 (v2 파일과 예전 주소 사본을 함께 갱신).
   카톡은 한 번 공유한 링크의 og:image를 캐시하므로, 썸네일을 바꿀 때는 `build.py` 의 `OG_PATH` 를
   `og-card-v3.jpg` 처럼 새 파일명으로 올리고 다시 푸시한다(`?v=` 쿼리보다 파일명 변경이 확실하다).
-- **공유 카드 문구** — `og:description`·`twitter:description` 은 `build.py` 의 `DESC`(명함 클릭 유도 문구),
-  검색용 `<meta name="description">` 은 `SEO_DESC`(주소·전화 포함 정보형).
+- **공유 카드 문구** — `og:description`·`twitter:description`·`<meta name="description">` 세 곳 모두 `build.py` 의 `DESC`
+  (명함 클릭 유도 문구) 한 값으로 통일. 삼성 문자(RCS) 앱이 og:description 대신 `<meta name="description">` 을 읽어가기 때문.
 - **현장 홈페이지 주소** — `src/card.tpl.html` 안 `const CARD = {...}` 의
   `siteUrl` 한 줄만 고치고 다시 빌드하면 두 페이지에 함께 반영된다.
 - **모델하우스 주소·지도 링크** — `CARD` 객체의 `mhAddress`·`mhHours`(vCard ADR/NOTE에 저장)와
