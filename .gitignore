@@ -1,4 +1,5 @@
 # 빌드 산출물 · 검수 스크린샷 (저장소에는 올리지 않음)
 build/
 qa/
+image/out/
 __pycache__/

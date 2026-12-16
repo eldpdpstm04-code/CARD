@@ -9,9 +9,12 @@
 | --- | --- | --- |
 | `index.html` | https://card.bunyanghomeflix.kr/ | 통합 명함 (현재 1개 현장) |
 | `sangdong/index.html` | https://card.bunyanghomeflix.kr/sangdong/ | 상동역 전용 명함 — 상단 골드 배지 + `메인 현장` 표식 |
+| `og-card.jpg` | https://card.bunyanghomeflix.kr/og-card.jpg | 카톡·문자 링크 공유 썸네일 (`og:image`, 1200×630) |
+| `sangdong/og-sangdong.jpg` | https://card.bunyanghomeflix.kr/sangdong/og-sangdong.jpg | 상동역 페이지 공유 썸네일 (1200×630) |
 | `CNAME` | — | `card.bunyanghomeflix.kr` |
 | `src/card.tpl.html` | — | 두 페이지의 공통 원본 템플릿 (`<!--#IF SANGDONG-->` 블록이 전용 버전에만 들어감) |
-| `build.py` | — | 템플릿 → 단일 HTML 빌드 (Pretendard·Noto Serif 서브셋 + 로고 Base64) |
+| `build.py` | — | 템플릿 → 단일 HTML 빌드 (Pretendard·Noto Serif 서브셋 + 로고 Base64, og 메타 주소) |
+| `image/card_img.tpl.html` · `image/og.tpl.html` · `image/build_images.py` | — | 명함 이미지(1080×1560)·공유 카드(1200×630) 렌더링 스크립트와 원본 |
 | `qa.py` | — | Playwright 검수 (390/360/1280 렌더링, 넘침·콘솔·링크·vCard 다운로드) |
 | `assets/lottecastle_castle_gold.png` | — | 롯데캐슬 공식 골드 로고 (lottecastle.co.kr 브랜드 스토리 페이지 원본) |
 | `qa/` | — | 검수 스크린샷·캡처된 vCard |
@@ -19,11 +22,17 @@
 ## 수정 방법
 
 ```bash
-python3 work/card/build.py      # index.html / sangdong/index.html 다시 생성
-python3 work/card/qa.py         # 검수 + 스크린샷 (work/card/qa/)
+python3 work/card/build.py                                   # index.html / sangdong/index.html 다시 생성
+python3 work/card/qa.py                                      # 검수 + 스크린샷 (work/card/qa/)
+LD_LIBRARY_PATH=/workspace/work/root/usr/lib/x86_64-linux-gnu \
+  python3 work/card/image/build_images.py                    # 명함 이미지 2종 + og 이미지 2종 렌더링
 ```
 
-- **현장 홈페이지 주소(`https` 전환 등)** — `src/card.tpl.html` 안 `const CARD = {...}` 의
+- **배포 주소(`https` 전환 등)** — `build.py` 맨 위 `SITE_ORIGIN` 한 줄만 고치면 `og:url`·`og:image`·
+  canonical·vCard에 저장되는 명함 주소가 두 페이지 모두에서 함께 바뀐다.
+- **공유 썸네일** — `og-card.jpg` / `sangdong/og-sangdong.jpg` 파일을 같은 이름으로 갈아 끼우면 된다.
+  내용을 바꾸려면 `image/og.tpl.html` 수정 후 `image/build_images.py` 실행.
+- **현장 홈페이지 주소** — `src/card.tpl.html` 안 `const CARD = {...}` 의
   `siteUrl` 한 줄만 고치고 다시 빌드하면 두 페이지에 함께 반영된다.
 - **명함 주소** — `CARD.cardUrl` (vCard에 저장되는 주소).
 - **연락처·직함** — `CARD` 객체의 `name/org/dept/title/mobile/office/file`.
@@ -34,10 +43,13 @@ python3 work/card/qa.py         # 검수 + 스크린샷 (work/card/qa/)
 
 저장소: https://github.com/eldpdpstm04-code/CARD (main 브랜치에 배포 파일이 올라가 있음)
 
-1. 저장소 Settings → Pages 에서 아래 2~4번을 켠다 (아직 Pages 미설정 상태).
-2. 저장소 Settings → Pages → Source: `Deploy from a branch` / Branch: `main` / 폴더: `/ (root)`.
-3. 도메인 DNS(가비아): `card` 호스트 **CNAME → `eldpdpstm04-code.github.io`** (A 레코드 아님).
-4. Pages 화면의 Custom domain에 `card.bunyanghomeflix.kr` 입력 → Enforce HTTPS 체크.
+현재 상태: Pages 사용 중 (`Deploy from a branch` / `main` / `/ (root)`, 커스텀 도메인
+`card.bunyanghomeflix.kr`). http로 서빙 중이며 아직 **https 인증서는 발급 전**(Enforce HTTPS 꺼짐).
+HTTPS가 켜지면 `build.py`의 `SITE_ORIGIN`을 `https://…`로 바꾸고 다시 빌드해 푸시한다.
+
+1. 저장소 Settings → Pages → Source: `Deploy from a branch` / Branch: `main` / 폴더: `/ (root)`.
+2. 도메인 DNS(가비아): `card` 호스트 **CNAME → `eldpdpstm04-code.github.io`** (A 레코드 아님).
+3. Pages 화면의 Custom domain에 `card.bunyanghomeflix.kr` 입력 → Enforce HTTPS 체크.
    (기존 `sangdong.bunyanghomeflix.kr` 과 같은 방식)
 
 ## 명함 내용 기준
@@ -47,3 +59,5 @@ python3 work/card/qa.py         # 검수 + 스크린샷 (work/card/qa/)
 - 연락처 저장: JavaScript Blob으로 `.vcf` 생성 (두 번호·유튜브·명함 URL 포함)
 - 현장: 상동역 롯데캐슬 시그니처 — 7호선 상동역 1번 출구 초역세권 · 총 1,859세대 · 계약금 5%(1차 1,000만 원)
 - 푸터: 소유팩토리 | 대표 소지훈 | 사업자등록번호 761-29-01819
+- 공유 메타: `og:type=website`, `og:title`·`og:description`·`og:url`·`og:image`(1200×630),
+  `twitter:card=summary_large_image` — 카톡은 og를, X·일부 메신저는 twitter를 읽는다.

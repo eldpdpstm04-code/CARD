@@ -23,20 +23,27 @@ BUILD = ROOT / 'build'
 
 SERIF_TEXT = '소지훈상동역롯데캐슬시그니처'
 
+# 배포 주소 — https 로 전환할 때 이 한 줄만 바꾸면 og:url · og:image · vCard 주소가 함께 바뀐다.
+SITE_ORIGIN = 'http://card.bunyanghomeflix.kr'
+
 VARIANTS = {
     'index.html': {
         'SANGDONG': False,
         'TITLE': '소지훈 팀장 | 분양홈플릭스 모바일 명함',
         'DESC': '분양홈플릭스 소지훈 팀장 모바일 명함. 7호선 상동역 롯데캐슬 시그니처 분양 상담·방문예약 안내. 휴대폰 010-7727-9915 · 현장 1668-2927',
         'SITE_TAG': '분양 중',
-        'CARD_PATH': '/',
+        'PAGE_PATH': '/',
+        'OG_PATH': '/og-card.jpg',
+        'OG_ALT': '분양홈플릭스 소지훈 팀장 모바일 명함 — 010-7727-9915 · 1668-2927',
     },
     'sangdong/index.html': {
         'SANGDONG': True,
         'TITLE': '상동역 롯데캐슬 시그니처 | 소지훈 팀장 (분양홈플릭스)',
         'DESC': '상동역 롯데캐슬 시그니처 분양 상담. 7호선 상동역 1번 출구 초역세권 · 총 1,859세대 · 계약금 5%(1차 1,000만 원). 소지훈 팀장 010-7727-9915 · 현장 1668-2927',
         'SITE_TAG': '메인 현장 · 분양 중',
-        'CARD_PATH': '/sangdong',
+        'PAGE_PATH': '/sangdong/',
+        'OG_PATH': '/sangdong/og-sangdong.jpg',
+        'OG_ALT': '상동역 롯데캐슬 시그니처 분양 — 소지훈 팀장 010-7727-9915',
     },
 }
 
@@ -90,7 +97,12 @@ def main():
 
     for name, cfg in VARIANTS.items():
         html = rendered[name]
-        for key, value in cfg.items():
+        tokens = dict(cfg)
+        tokens['CARD_ORIGIN'] = SITE_ORIGIN
+        tokens['CARD_PATH'] = cfg['PAGE_PATH'].rstrip('/') or '/'
+        tokens['OG_URL'] = SITE_ORIGIN + cfg['PAGE_PATH']
+        tokens['OG_IMAGE'] = SITE_ORIGIN + cfg['OG_PATH']
+        for key, value in tokens.items():
             if key == 'SANGDONG':
                 continue
             html = html.replace('{{%s}}' % key, str(value))

@@ -99,7 +99,7 @@ with sync_playwright() as p:
             check(raw.count(b'\r\n') >= 10, 'CRLF 줄바꿈')
             check('010-7727-9915' in text and '1668-2927' in text, '두 번호 포함')
             check('youtube.com/channel/UCKT2OY9xnWJNJCV1qqiMGww' in text, '유튜브 URL 포함')
-            check('https://card.bunyanghomeflix.kr' in text, '명함 URL 포함')
+            check('card.bunyanghomeflix.kr' in text, '명함 URL 포함')
             check('FN:소지훈 팀장' in text, '이름 표기')
             check(page.locator('#toast').evaluate("e => e.classList.contains('on')"), '저장 안내 토스트 표시')
 
