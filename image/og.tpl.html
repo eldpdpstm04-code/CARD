@@ -20,7 +20,7 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
   background:linear-gradient(135deg,#EBDAB8,#CFAF77 55%,#C19D5B);color:#14273C;font-size:19px;font-weight:800;letter-spacing:.07em}
 .ribbon .dot{width:8px;height:8px;border-radius:50%;background:#14273C}
 
-.body{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:stretch;gap:34px;padding:34px 58px 28px;min-height:0}
+.body{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:stretch;gap:34px;padding:26px 56px 18px;min-height:0}
 .left{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .brand{display:flex;align-items:baseline;gap:16px}
 .brand-mark{font-size:26px;font-weight:800;letter-spacing:.14em;line-height:1}
@@ -28,22 +28,20 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
 .brand-mark .b{color:#F4E9D3;margin-left:-.14em}
 .brand-sub{font-size:16px;letter-spacing:.06em;color:rgba(222,206,175,.62)}
 
-.name{margin-top:26px;display:flex;align-items:flex-end;gap:14px;font-family:'Serif',serif;font-weight:400;
-  font-size:100px;line-height:1;letter-spacing:.01em;
+.name{margin-top:20px;display:flex;align-items:flex-end;gap:14px;font-family:'Serif',serif;font-weight:400;
+  font-size:104px;line-height:1;letter-spacing:.01em;
   background:linear-gradient(114deg,#FBEFD6,#E3CA9F 56%,#C9A96E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .name .role{font-family:'Sans',sans-serif;font-size:22px;font-weight:700;letter-spacing:.16em;color:#DCC091;
   border:1.5px solid rgba(201,169,110,.48);border-radius:9px;padding:6px 12px 5px;margin-bottom:13px;
   -webkit-text-fill-color:#DCC091;background:none}
 
-.tel{margin-top:26px;display:flex;align-items:center;gap:13px}
-.tel .num{font-size:38px;font-weight:600;letter-spacing:.015em;color:#F6F0E4;font-variant-numeric:tabular-nums}
-.tel .sep{width:1px;height:26px;background:rgba(201,169,110,.42)}
-.tel .cap{font-size:15px;letter-spacing:.14em;color:rgba(201,169,110,.86)}
+/* 전화번호 — 카톡 썸네일에서 가장 먼저 읽히도록 크게 */
+.tels{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.telrow{display:flex;flex-direction:column;gap:6px}
+.telrow .cap{font-size:16px;font-weight:600;letter-spacing:.14em;color:rgba(201,169,110,.9)}
+.telrow .num{font-size:82px;font-weight:700;line-height:1.04;letter-spacing:0;color:#FBF5EA;font-variant-numeric:tabular-nums}
 
-.tagline{margin-top:20px;font-size:22px;line-height:1.5;color:rgba(228,217,197,.78)}
-.tagline b{color:#EBD9B6;font-weight:650}
-
-.right{flex:0 0 380px;width:380px;position:relative;padding:24px 22px 22px;border-radius:20px;
+.right{flex:0 0 380px;width:380px;position:relative;padding:22px 22px 20px;border-radius:20px;
   border:1px solid rgba(201,169,110,.32);
   background:linear-gradient(168deg,rgba(30,54,80,.95),rgba(11,24,38,.96));
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
@@ -51,17 +49,18 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
   background:radial-gradient(58% 58% at 50% 46%,rgba(201,169,110,.18),transparent 70%)}
 .site-tag{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
   background:linear-gradient(135deg,#EBDAB8,#CBAA70);color:#12263B;font-size:15px;font-weight:800;letter-spacing:.1em}
-.site-logo{position:relative;width:206px;height:auto;margin:16px 0 8px}
-.site-name{position:relative;font-family:'Serif',serif;font-weight:400;font-size:33px;line-height:1.28;color:#F6ECD8}
+.site-logo{position:relative;width:196px;height:auto;margin:14px 0 8px}
+.site-name{position:relative;font-family:'Serif',serif;font-weight:400;font-size:34px;line-height:1.28;color:#F6ECD8}
 .site-en{position:relative;margin-top:8px;font-size:12px;letter-spacing:.24em;color:rgba(201,169,110,.72)}
 .site-facts{position:relative;margin-top:16px;width:100%;border-top:1px dashed rgba(201,169,110,.3);padding-top:14px;
-  display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;color:#EFE6D6}
+  display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:600;color:#F1E8D6}
 .site-facts .dot{width:4px;height:4px;border-radius:50%;background:rgba(201,169,110,.6)}
 
-.foot{position:relative;z-index:2;flex:0 0 auto;margin:0 58px 24px;padding-top:13px;border-top:1px solid rgba(201,169,110,.18);
+/* 푸터 — 카톡 둥근 모서리에 잘리지 않도록 아래 여백 확보 */
+.foot{position:relative;z-index:2;flex:0 0 auto;margin:0 56px 34px;padding-top:12px;border-top:1px solid rgba(201,169,110,.18);
   display:flex;align-items:center;justify-content:space-between;gap:12px}
-.foot p{font-size:14px;letter-spacing:.03em;color:rgba(216,206,190,.55)}
-.foot .u{font-size:14px;letter-spacing:.04em;color:rgba(201,169,110,.75);font-variant-numeric:tabular-nums}
+.foot p{font-size:14px;letter-spacing:.03em;color:rgba(216,206,190,.62)}
+.foot .u{font-size:14px;letter-spacing:.04em;color:rgba(201,169,110,.8);font-variant-numeric:tabular-nums}
 </style></head>
 <body>
 <div class="card">
@@ -77,12 +76,10 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
         <div class="brand-sub">부동산 분양대행 · 소유팩토리</div>
       </div>
       <div class="name"><span>소지훈</span><span class="role">팀장</span></div>
-      <div class="tel">
-        <span class="cap">휴대폰</span><span class="num">010-7727-9915</span>
-        <span class="sep"></span>
-        <span class="cap">현장</span><span class="num">1668-2927</span>
+      <div class="tels">
+        <div class="telrow"><span class="cap">휴대폰</span><span class="num">010-7727-9915</span></div>
+        <div class="telrow"><span class="cap">현장 대표</span><span class="num">1668-2927</span></div>
       </div>
-      <div class="tagline">7호선 상동역 <b>롯데캐슬 시그니처</b> 분양 상담 · 방문예약 안내</div>
     </div>
 
     <div class="right">

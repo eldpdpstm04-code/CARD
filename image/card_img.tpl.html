@@ -4,10 +4,10 @@
 @font-face{font-family:'Sans';src:url(data:font/woff2;base64,{{FONT_SANS}}) format('woff2');font-weight:100 900;font-display:block}
 @font-face{font-family:'Serif';src:url(data:font/woff2;base64,{{FONT_SERIF}}) format('woff2');font-weight:400;font-display:block}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1560px;overflow:hidden}
+html,body{width:1080px;height:{{H}}px;overflow:hidden}
 body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
 .card{
-  position:relative;display:flex;flex-direction:column;width:1080px;height:1560px;overflow:hidden;color:#F2EDE2;
+  position:relative;display:flex;flex-direction:column;width:1080px;height:{{H}}px;overflow:hidden;color:#F2EDE2;
   background:
     radial-gradient(120% 46% at 50% -8%,rgba(201,169,110,.26),rgba(201,169,110,0) 58%),
     radial-gradient(66% 40% at 104% 106%,rgba(34,68,102,.62),rgba(7,16,25,0) 62%),
@@ -71,9 +71,10 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
 .facts{position:relative;margin-top:22px;padding-top:4px}
 .fact{display:flex;align-items:baseline;gap:18px;padding:13px 0;border-top:1px dashed rgba(201,169,110,.24)}
 .fact:first-child{border-top:0}
-.fact .k{flex:0 0 66px;font-size:18px;font-weight:600;letter-spacing:.14em;color:rgba(201,169,110,.86)}
+.fact .k{flex:0 0 104px;font-size:18px;font-weight:600;letter-spacing:.08em;color:rgba(201,169,110,.86)}
 .fact .v{font-size:26px;color:#EFE6D6;line-height:1.42}
 .fact .v .sub{font-size:21px;color:rgba(226,214,193,.66)}
+.fact .v .f-hours{display:block;margin-top:4px;font-size:19px;letter-spacing:.01em;color:rgba(226,214,193,.6)}
 
 /* ── QR ── */
 .bottom{position:relative;display:flex;align-items:center;gap:26px}
@@ -132,14 +133,15 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
         <div class="fact"><span class="k">입지</span><span class="v">7호선 상동역 1번 출구 초역세권</span></div>
         <div class="fact"><span class="k">규모</span><span class="v">총 1,859세대</span></div>
         <div class="fact"><span class="k">계약금</span><span class="v">5% <span class="sub">(1차 1,000만 원)</span></span></div>
+        <div class="fact"><span class="k">모델하우스</span><span class="v">부천시 원미구 상동 529-38 <span class="sub">(부천영상문화단지)</span><span class="f-hours">매일 10:00~17:30 · 사전 방문예약제</span></span></div>
       </div>
     </section>
 
     <section class="bottom">
       <div class="qr-box"><img src="{{QR}}" alt="QR 코드"></div>
       <div class="qr-txt">
-        <div class="qr-head">QR 스캔 시 <span>전화·연락처 저장</span><br>바로 연결</div>
-        <div class="qr-sub">휴대폰 카메라로 스캔하면<br>모바일 명함이 열립니다</div>
+        <div class="qr-head">QR 스캔 시 <span>전화·연락처 저장</span><br>모델하우스 지도 길찾기</div>
+        <div class="qr-sub">휴대폰 카메라로 스캔하면<br>명함에서 바로 연결됩니다</div>
         <div class="qr-url">{{QR_URL}}</div>
       </div>
     </section>

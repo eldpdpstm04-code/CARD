@@ -14,7 +14,7 @@
 | `CNAME` | — | `card.bunyanghomeflix.kr` |
 | `src/card.tpl.html` | — | 두 페이지의 공통 원본 템플릿 (`<!--#IF SANGDONG-->` 블록이 전용 버전에만 들어감) |
 | `build.py` | — | 템플릿 → 단일 HTML 빌드 (Pretendard·Noto Serif 서브셋 + 로고 Base64, og 메타 주소) |
-| `image/card_img.tpl.html` · `image/og.tpl.html` · `image/build_images.py` | — | 명함 이미지(1080×1560)·공유 카드(1200×630) 렌더링 스크립트와 원본 |
+| `image/card_img.tpl.html` · `image/og.tpl.html` · `image/build_images.py` | — | 명함 이미지(1080×1560, 내용이 길면 1620)·공유 카드(1200×630) 렌더링 스크립트와 원본 |
 | `qa.py` | — | Playwright 검수 (390/360/1280 렌더링, 넘침·콘솔·링크·vCard 다운로드) |
 | `assets/lottecastle_castle_gold.png` | — | 롯데캐슬 공식 골드 로고 (lottecastle.co.kr 브랜드 스토리 페이지 원본) |
 | `qa/` | — | 검수 스크린샷·캡처된 vCard |
@@ -23,9 +23,10 @@
 
 ```bash
 python3 work/card/build.py                                   # index.html / sangdong/index.html 다시 생성
-python3 work/card/qa.py                                      # 검수 + 스크린샷 (work/card/qa/)
 LD_LIBRARY_PATH=/workspace/work/root/usr/lib/x86_64-linux-gnu \
-  python3 work/card/image/build_images.py                    # 명함 이미지 2종 + og 이미지 2종 렌더링
+  python3 work/card/qa.py                                    # 검수 + 스크린샷 (work/card/qa/)
+LD_LIBRARY_PATH=/workspace/work/root/usr/lib/x86_64-linux-gnu \
+  python3 work/card/image/build_images.py                    # 명함 이미지 2종 + og 이미지 2종 + 웹 미리보기 3종
 ```
 
 - **배포 주소(`https` 전환 등)** — `build.py` 맨 위 `SITE_ORIGIN` 한 줄만 고치면 `og:url`·`og:image`·
@@ -34,6 +35,10 @@ LD_LIBRARY_PATH=/workspace/work/root/usr/lib/x86_64-linux-gnu \
   내용을 바꾸려면 `image/og.tpl.html` 수정 후 `image/build_images.py` 실행.
 - **현장 홈페이지 주소** — `src/card.tpl.html` 안 `const CARD = {...}` 의
   `siteUrl` 한 줄만 고치고 다시 빌드하면 두 페이지에 함께 반영된다.
+- **모델하우스 주소·지도 링크** — `CARD` 객체의 `mhAddress`·`mhHours`(vCard ADR/NOTE에 저장)와
+  `naverUrl`·`kakaoUrl`(지도 버튼 `data-naver-link` / `data-kakao-link`). 주소가 바뀌면
+  `href` 속성(정적 값)과 `CARD` 값 두 곳을 함께 고친다. 좌표는 `maps geocode`로 확인:
+  상동 529-38 = `37.5077705, 126.7443432` (카카오·구글 견본주택 등록 좌표와 일치).
 - **명함 주소** — `CARD.cardUrl` (vCard에 저장되는 주소).
 - **연락처·직함** — `CARD` 객체의 `name/org/dept/title/mobile/office/file`.
 - **현장 추가** — `VARIANTS`에 항목을 하나 더하고, 현장 카드 섹션을 변수화하면 `/osong` 같은
@@ -58,6 +63,10 @@ HTTPS가 켜지면 `build.py`의 `SITE_ORIGIN`을 `https://…`로 바꾸고 다
 - 휴대폰 010-7727-9915 / 현장 대표 1668-2927 — 표시 + `tel:`·`sms:` 원터치
 - 연락처 저장: JavaScript Blob으로 `.vcf` 생성 (두 번호·유튜브·명함 URL 포함)
 - 현장: 상동역 롯데캐슬 시그니처 — 7호선 상동역 1번 출구 초역세권 · 총 1,859세대 · 계약금 5%(1차 1,000만 원)
+- 모델하우스(견본주택): 부천시 원미구 상동 529-38 (부천영상문화단지) · 매일 10:00~17:30 · 사전 방문예약제
+  — 현장 카드 요약 행 + 네이버지도/카카오맵 버튼 2개, vCard `ADR`·`NOTE`에도 저장
+  - 네이버지도 `map.naver.com/p/search/상동역 롯데캐슬 시그니처 견본주택` (장소 카드로 바로 열림)
+  - 카카오맵 `map.kakao.com/link/map/상동역 롯데캐슬 시그니처 견본주택,37.5077705,126.7443432`
 - 푸터: 소유팩토리 | 대표 소지훈 | 사업자등록번호 761-29-01819
 - 공유 메타: `og:type=website`, `og:title`·`og:description`·`og:url`·`og:image`(1200×630),
   `twitter:card=summary_large_image` — 카톡은 og를, X·일부 메신저는 twitter를 읽는다.

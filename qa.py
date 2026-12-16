@@ -79,6 +79,30 @@ with sync_playwright() as p:
             check('https://youtube.com/channel/UCKT2OY9xnWJNJCV1qqiMGww' in links, '유튜브 링크')
             site = page.evaluate("() => document.querySelector('[data-site-link]').href")
             check(site == 'http://sangdong.bunyanghomeflix.kr/', f'현장 링크 = {site}')
+
+            # 모델하우스 주소 · 지도 링크
+            body_text = page.inner_text('body')
+            check('모델하우스' in body_text and '상동 529-38' in body_text, '모델하우스 주소 행')
+            check('10:00~17:30' in body_text and '사전 방문예약제' in body_text, '모델하우스 운영시간')
+            naver = page.evaluate("() => document.querySelector('[data-naver-link]').href")
+            kakao = page.evaluate("() => document.querySelector('[data-kakao-link]').href")
+            check(naver.startswith('https://map.naver.com/p/search/') and '%EC%83%81%EB%8F%99' in naver, f'네이버지도 링크 = {naver[:70]}…')
+            check(kakao.startswith('https://map.kakao.com/link/map/') and kakao.endswith('37.5077705,126.7443432'), f'카카오맵 링크 = {kakao[-50:]}')
+            check(page.evaluate("() => [...document.querySelectorAll('.btn--map')].every(a => a.target === '_blank' && a.rel.includes('noopener'))"), '지도 버튼 새 창 + noopener')
+            check(page.locator('.btn--map').count() == 2, f"지도 버튼 2개 (실제 {page.locator('.btn--map').count()})")
+
+            # 카톡 공유 카드 메타 (og / twitter)
+            meta = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('meta[property^=\"og:\"],meta[name^=\"twitter:\"]')]
+                .map(m => [(m.getAttribute('property') || m.getAttribute('name')), m.getAttribute('content')]))""")
+            promo = '명함을 눌러 전화·문자·모델하우스 길찾기를 바로 이용해 보세요 👆'
+            check(meta.get('og:description') == promo, f"og:description = {meta.get('og:description')}")
+            check(meta.get('twitter:description') == promo, 'twitter:description 동일 문구')
+            check('초역' not in (meta.get('og:description') or '') and '7호선' not in (meta.get('og:description') or ''), 'og:description 에 기존 현장 문구 없음')
+            check(meta.get('og:image', '').endswith('-v2.jpg'), f"og:image 캐시 무효화 = {meta.get('og:image')}")
+            check(meta.get('twitter:image', '') == meta.get('og:image'), 'twitter:image = og:image')
+            check('팀장' in (meta.get('og:title') or ''), f"og:title = {meta.get('og:title')}")
+            check(meta.get('og:image:width') == '1200' and meta.get('og:image:height') == '630', 'og:image 크기 1200×630 표기')
+            print('    og:image →', meta.get('og:image'))
             check(page.locator('.site-logo').evaluate('e => e.complete && e.naturalWidth > 0'), '롯데캐슬 로고 표시')
 
             shot = OUT / f'{pname}_{vname}.png'
@@ -101,6 +125,8 @@ with sync_playwright() as p:
             check('youtube.com/channel/UCKT2OY9xnWJNJCV1qqiMGww' in text, '유튜브 URL 포함')
             check('card.bunyanghomeflix.kr' in text, '명함 URL 포함')
             check('FN:소지훈 팀장' in text, '이름 표기')
+            check('ADR;TYPE=WORK' in text and '상동 529-38' in text, 'vCard 모델하우스 주소(ADR)')
+            check('NOTE:모델하우스' in text and '10:00~17:30' in text, 'vCard NOTE 운영시간')
             check(page.locator('#toast').evaluate("e => e.classList.contains('on')"), '저장 안내 토스트 표시')
 
             page.wait_for_timeout(450)
