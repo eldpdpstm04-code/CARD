@@ -9,8 +9,8 @@
 | --- | --- | --- |
 | `index.html` | https://card.bunyanghomeflix.kr/ | 통합 명함 (현재 1개 현장) |
 | `sangdong/index.html` | https://card.bunyanghomeflix.kr/sangdong/ | 상동역 전용 명함 — 상단 골드 배지 + `메인 현장` 표식 |
-| `og-card-v2.jpg` | https://card.bunyanghomeflix.kr/og-card-v2.jpg | 카톡·문자 링크 공유 썸네일 (`og:image`, 1200×630) · `og-card.jpg`는 같은 내용의 예전 주소용 사본 |
-| `sangdong/og-sangdong-v2.jpg` | https://card.bunyanghomeflix.kr/sangdong/og-sangdong-v2.jpg | 상동역 페이지 공유 썸네일 (1200×630) · `og-sangdong.jpg`는 예전 주소용 사본 |
+| `og-card-v3.jpg` | https://card.bunyanghomeflix.kr/og-card-v3.jpg | 카톡·문자 링크 공유 썸네일 (`og:image`, 1200×630) — 하단 골드 「👆 명함을 눌러 전화 · 길찾기 바로 연결」 배너 · `og-card.jpg`는 같은 내용의 예전 주소용 사본 |
+| `sangdong/og-sangdong-v3.jpg` | https://card.bunyanghomeflix.kr/sangdong/og-sangdong-v3.jpg | 상동역 페이지 공유 썸네일 (1200×630) · `og-sangdong.jpg`는 예전 주소용 사본 |
 | `CNAME` | — | `card.bunyanghomeflix.kr` |
 | `src/card.tpl.html` | — | 두 페이지의 공통 원본 템플릿 (`<!--#IF SANGDONG-->` 블록이 전용 버전에만 들어감) |
 | `build.py` | — | 템플릿 → 단일 HTML 빌드 (Pretendard·Noto Serif 서브셋 + 로고 Base64, og 메타 주소) |
@@ -31,11 +31,12 @@ LD_LIBRARY_PATH=/workspace/work/root/usr/lib/x86_64-linux-gnu \
 
 - **배포 주소(`https` 전환 등)** — `build.py` 맨 위 `SITE_ORIGIN` 한 줄만 고치면 `og:url`·`og:image`·
   canonical·vCard에 저장되는 명함 주소가 두 페이지 모두에서 함께 바뀐다.
-- **공유 썸네일** — `image/og.tpl.html` 수정 후 `image/build_images.py` 실행 (v2 파일과 예전 주소 사본을 함께 갱신).
+- **공유 썸네일** — `image/og.tpl.html` 수정 후 `image/build_images.py` 실행 (v3 파일과 예전 주소 사본을 함께 갱신).
   카톡은 한 번 공유한 링크의 og:image를 캐시하므로, 썸네일을 바꿀 때는 `build.py` 의 `OG_PATH` 를
-  `og-card-v3.jpg` 처럼 새 파일명으로 올리고 다시 푸시한다(`?v=` 쿼리보다 파일명 변경이 확실하다).
-- **공유 카드 문구** — `og:description`·`twitter:description`·`<meta name="description">` 세 곳 모두 `build.py` 의 `DESC`
-  (명함 클릭 유도 문구) 한 값으로 통일. 삼성 문자(RCS) 앱이 og:description 대신 `<meta name="description">` 을 읽어가기 때문.
+  `og-card-v4.jpg` 처럼 새 파일명으로 올리고 다시 푸시한다(`?v=` 쿼리보다 파일명 변경이 확실하다).
+- **공유 카드 문구** — 제목(`og:title`·`twitter:title`·`<title>`)과 설명(`og:description`·`twitter:description`·`<meta name="description">`)
+  모두 `build.py` 의 `TITLE`·`DESC` 한 값으로 통일. 설명을 세 곳에 같이 쓰는 이유는 삼성 문자(RCS) 앱이
+  og:description 대신 `<meta name="description">` 을 읽어가기 때문.
 - **현장 홈페이지 주소** — `src/card.tpl.html` 안 `const CARD = {...}` 의
   `siteUrl` 한 줄만 고치고 다시 빌드하면 두 페이지에 함께 반영된다.
 - **모델하우스 주소·지도 링크** — `CARD` 객체의 `mhAddress`·`mhHours`(vCard ADR/NOTE에 저장)와
@@ -71,5 +72,5 @@ HTTPS가 켜지면 `build.py`의 `SITE_ORIGIN`을 `https://…`로 바꾸고 다
   - 네이버지도 `map.naver.com/p/search/상동역 롯데캐슬 시그니처 견본주택` (장소 카드로 바로 열림)
   - 카카오맵 `map.kakao.com/link/map/상동역 롯데캐슬 시그니처 견본주택,37.5077705,126.7443432`
 - 푸터: 소유팩토리 | 대표 소지훈 | 사업자등록번호 761-29-01819
-- 공유 메타: `og:type=website`, `og:title`·`og:description`(명함 클릭 유도)·`og:url`·`og:image`(1200×630, `-v2` 파일),
+- 공유 메타: `og:type=website`, `og:title`(👆 명함을 눌러 주세요 | …)·`og:description`(전화 · 문자 · 모델하우스 길찾기 바로 연결)·`og:url`·`og:image`(1200×630, `-v3` 파일),
   `twitter:card=summary_large_image` — 카톡은 og를, X·일부 메신저는 twitter를 읽는다.

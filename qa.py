@@ -109,16 +109,22 @@ with sync_playwright() as p:
             # 카톡 공유 카드 메타 (og / twitter)
             meta = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('meta[property^=\"og:\"],meta[name^=\"twitter:\"],meta[name=\"description\"]')]
                 .map(m => [(m.getAttribute('property') || m.getAttribute('name')), m.getAttribute('content')]))""")
-            promo = '명함을 눌러 전화·문자·모델하우스 길찾기를 바로 이용해 보세요 👆'
+            promo = '전화 · 문자 · 모델하우스 길찾기 바로 연결'
+            title = ('👆 명함을 눌러 주세요 | 소지훈 팀장 · 상동역 롯데캐슬' if pname == 'sangdong'
+                     else '👆 명함을 눌러 주세요 | 소지훈 팀장 (분양홈플릭스)')
             check(meta.get('og:description') == promo, f"og:description = {meta.get('og:description')}")
             check(meta.get('twitter:description') == promo, 'twitter:description 동일 문구')
             # 삼성 문자(RCS)는 og:description 대신 <meta name="description"> 을 읽는다 → 3종 모두 같은 문구
             check(meta.get('description') == promo, f"meta description = {meta.get('description')}")
             check('초역' not in (meta.get('og:description') or '') and '7호선' not in (meta.get('og:description') or ''), 'og:description 에 기존 현장 문구 없음')
             check('초역' not in (meta.get('description') or '') and '7호선' not in (meta.get('description') or ''), 'meta description 에 기존 현장 문구 없음')
-            check(meta.get('og:image', '').endswith('-v2.jpg'), f"og:image 캐시 무효화 = {meta.get('og:image')}")
-            check(meta.get('twitter:image', '') == meta.get('og:image'), 'twitter:image = og:image')
-            check('팀장' in (meta.get('og:title') or ''), f"og:title = {meta.get('og:title')}")
+            og_expect = ('http://card.bunyanghomeflix.kr/sangdong/og-sangdong-v3.jpg' if pname == 'sangdong'
+                         else 'http://card.bunyanghomeflix.kr/og-card-v3.jpg')
+            check(meta.get('og:image') == og_expect, f"og:image 캐시 무효화(v3) = {meta.get('og:image')}")
+            check(meta.get('twitter:image') == meta.get('og:image'), 'twitter:image = og:image')
+            check(meta.get('og:title') == title, f"og:title = {meta.get('og:title')}")
+            check(meta.get('twitter:title') == title, 'twitter:title = og:title')
+            check(page.title() == title, f"<title> = {page.title()}")
             check(meta.get('og:image:width') == '1200' and meta.get('og:image:height') == '630', 'og:image 크기 1200×630 표기')
             print('    og:image →', meta.get('og:image'))
             check(page.locator('.site-logo').evaluate('e => e.complete && e.naturalWidth > 0'), '롯데캐슬 로고 표시')

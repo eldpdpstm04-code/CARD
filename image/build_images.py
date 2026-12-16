@@ -6,9 +6,9 @@
 결과물
   downloads/소지훈_팀장_모바일명함_이미지.jpg            1080×1560(또는 1620) (기본형)
   downloads/소지훈_팀장_모바일명함_상동역_이미지.jpg      1080×1560(또는 1620) (상동역형)
-  work/card/og-card-v2.jpg                              1200×630  (og:image 기본)
+  work/card/og-card-v3.jpg                              1200×630  (og:image 기본)
   work/card/og-card.jpg                                 1200×630  (같은 내용 — 예전 주소용)
-  work/card/sangdong/og-sangdong-v2.jpg                 1200×630  (og:image 상동역)
+  work/card/sangdong/og-sangdong-v3.jpg                 1200×630  (og:image 상동역)
   work/card/sangdong/og-sangdong.jpg                    1200×630  (같은 내용 — 예전 주소용)
   downloads/모바일명함_공유카드_기본.jpg                 ↑ 확인용 복사본
   downloads/모바일명함_공유카드_상동역.jpg
@@ -53,7 +53,7 @@ VARIANTS = {
         'QR_TARGET': CARD_URL,
         'PREVIEW': DL / '모바일명함_미리보기.png',
         'CARD_JPG': DL / '소지훈_팀장_모바일명함_이미지.jpg',
-        'OG_JPG': CARD / 'og-card-v2.jpg',
+        'OG_JPG': CARD / 'og-card-v3.jpg',
         'OG_LEGACY': CARD / 'og-card.jpg',
         'OG_COPY': DL / '모바일명함_공유카드_기본.jpg',
     },
@@ -64,7 +64,7 @@ VARIANTS = {
         'QR_TARGET': SANGDONG_URL,
         'PREVIEW': DL / '모바일명함_상동역_미리보기.png',
         'CARD_JPG': DL / '소지훈_팀장_모바일명함_상동역_이미지.jpg',
-        'OG_JPG': CARD / 'sangdong' / 'og-sangdong-v2.jpg',
+        'OG_JPG': CARD / 'sangdong' / 'og-sangdong-v3.jpg',
         'OG_LEGACY': CARD / 'sangdong' / 'og-sangdong.jpg',
         'OG_COPY': DL / '모바일명함_공유카드_상동역.jpg',
     },
