@@ -159,7 +159,7 @@ a{color:inherit}
   font-family:'CardSerif','CardSans',serif;font-weight:400;font-size:20px;line-height:1.35;
   letter-spacing:.005em;color:#F4EAD6;
 }
-.facts{position:relative;margin:14px 0 15px;padding:0}
+.facts{position:relative;margin:14px 0 10px;padding:0}
 .facts > div{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed rgba(201,169,110,.20)}
 .facts > div:first-child{border-top:0;padding-top:0}
 .facts dt{flex:0 0 58px;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:rgba(201,169,110,.82)}
@@ -178,8 +178,8 @@ a{color:inherit}
 .btn--line{border:1px solid rgba(201,169,110,.42);color:#F0E2C4;background:rgba(201,169,110,.06)}
 .btn--line:hover{background:rgba(201,169,110,.14)}
 
-/* 지도 길찾기 2종 */
-.map-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* 지도 길찾기 2종 — 모델하우스 주소 행 바로 아래 */
+.map-acts{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 .btn--map{
   height:40px;gap:6px;border-radius:12px;font-size:12.5px;font-weight:600;
   border:1px solid rgba(201,169,110,.26);color:#E9DFC9;background:rgba(255,255,255,.035);
@@ -309,6 +309,14 @@ a{color:inherit}
         <div><dt>계약금</dt><dd>5% <span class="sub">(1차 1,000만 원)</span></dd></div>
         <div><dt>모델하우스</dt><dd>부천시 원미구 상동 529-38 <span class="sub">(부천영상문화단지)</span><span class="f-hours">매일 10:00~17:30 · 사전 방문예약제</span></dd></div>
       </dl>
+      <div class="map-acts">
+        <a class="btn btn--map" data-naver-link href="https://map.naver.com/p/search/%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EA%B2%AC%EB%B3%B8%EC%A3%BC%ED%83%9D" target="_blank" rel="noopener" aria-label="네이버지도로 모델하우스 위치 열기">
+          <span class="mi mi--naver" aria-hidden="true">N</span>네이버지도
+        </a>
+        <a class="btn btn--map" data-kakao-link href="https://map.kakao.com/link/map/%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EA%B2%AC%EB%B3%B8%EC%A3%BC%ED%83%9D,37.5077705,126.7443432" target="_blank" rel="noopener" aria-label="카카오맵으로 모델하우스 위치 열기">
+          <span class="mi mi--kakao" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.5 4 5.8l-.8 3c-.1.3.2.6.5.4l3.5-2.3c.6.1 1.2.1 1.7.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.2 12 3.2z"/></svg></span>카카오맵
+        </a>
+      </div>
       <div class="site-acts">
         <a class="btn btn--gold" data-site-link href="http://sangdong.bunyanghomeflix.kr/" target="_blank" rel="noopener">현장 홈페이지 보기
           <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19V8.1A1.6 1.6 0 0 1 5.6 6.5H10"/></svg>
@@ -317,14 +325,6 @@ a{color:inherit}
           <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.6 1.6 0 0 1-1.8 1.6 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A1.6 1.6 0 0 1 3.3 2H6a1.6 1.6 0 0 1 1.6 1.4c.1.9.4 1.8.7 2.6a1.6 1.6 0 0 1-.4 1.7L6.7 8.9a15.6 15.6 0 0 0 6 6l1.2-1.2a1.6 1.6 0 0 1 1.7-.4c.8.3 1.7.6 2.6.7A1.6 1.6 0 0 1 21 16.9z"/></svg>
           전화문의 1668-2927
         </a>
-        <div class="map-acts">
-          <a class="btn btn--map" data-naver-link href="https://map.naver.com/p/search/%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EA%B2%AC%EB%B3%B8%EC%A3%BC%ED%83%9D" target="_blank" rel="noopener" aria-label="네이버지도로 모델하우스 위치 열기">
-            <span class="mi mi--naver" aria-hidden="true">N</span>네이버지도
-          </a>
-          <a class="btn btn--map" data-kakao-link href="https://map.kakao.com/link/map/%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EA%B2%AC%EB%B3%B8%EC%A3%BC%ED%83%9D,37.5077705,126.7443432" target="_blank" rel="noopener" aria-label="카카오맵으로 모델하우스 위치 열기">
-            <span class="mi mi--kakao" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.5 4 5.8l-.8 3c-.1.3.2.6.5.4l3.5-2.3c.6.1 1.2.1 1.7.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.2 12 3.2z"/></svg></span>카카오맵
-          </a>
-        </div>
       </div>
     </section>
 

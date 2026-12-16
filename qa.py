@@ -91,6 +91,21 @@ with sync_playwright() as p:
             check(page.evaluate("() => [...document.querySelectorAll('.btn--map')].every(a => a.target === '_blank' && a.rel.includes('noopener'))"), '지도 버튼 새 창 + noopener')
             check(page.locator('.btn--map').count() == 2, f"지도 버튼 2개 (실제 {page.locator('.btn--map').count()})")
 
+            # 현장 카드 내부 순서: 모델하우스 주소 → 지도 버튼 2종 → 현장 홈페이지 → 전화문의
+            order = page.evaluate("""() => {
+                const all = [...document.querySelectorAll('.site *')];
+                const addr = [...document.querySelectorAll('.facts dd')].find(d => d.textContent.includes('상동 529-38'));
+                const maps = document.querySelector('.site > .map-acts');
+                const gold = document.querySelector('.site .btn--gold');
+                const phone = document.querySelector('.site .btn--line');
+                return {
+                    inSiteActs: !!document.querySelector('.site-acts .map-acts'),
+                    addr: all.indexOf(addr), maps: all.indexOf(maps), gold: all.indexOf(gold), phone: all.indexOf(phone),
+                };
+            }""")
+            check(order['addr'] >= 0 and order['addr'] < order['maps'] < order['gold'] < order['phone']
+                  and not order['inSiteActs'], f"순서: 모델하우스 주소 → 지도 버튼 → 홈페이지 → 전화문의 {order}")
+
             # 카톡 공유 카드 메타 (og / twitter)
             meta = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('meta[property^=\"og:\"],meta[name^=\"twitter:\"]')]
                 .map(m => [(m.getAttribute('property') || m.getAttribute('name')), m.getAttribute('content')]))""")
