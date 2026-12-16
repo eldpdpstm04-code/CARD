@@ -32,7 +32,9 @@ python3 work/card/qa.py         # 검수 + 스크린샷 (work/card/qa/)
 
 ## 배포 (GitHub Pages)
 
-1. 새 저장소(예: `MOBILE-CARD`)에 이 폴더의 `index.html`, `sangdong/`, `CNAME` 을 올린다.
+저장소: https://github.com/eldpdpstm04-code/CARD (main 브랜치에 배포 파일이 올라가 있음)
+
+1. 저장소 Settings → Pages 에서 아래 2~4번을 켠다 (아직 Pages 미설정 상태).
 2. 저장소 Settings → Pages → Source: `Deploy from a branch` / Branch: `main` / 폴더: `/ (root)`.
 3. 도메인 DNS(가비아): `card` 호스트 **CNAME → `eldpdpstm04-code.github.io`** (A 레코드 아님).
 4. Pages 화면의 Custom domain에 `card.bunyanghomeflix.kr` 입력 → Enforce HTTPS 체크.
