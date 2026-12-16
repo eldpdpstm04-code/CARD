@@ -166,6 +166,17 @@ a{color:inherit}
 .facts dd{margin:0;font-size:13.5px;line-height:1.5;color:#EDE4D4}
 .facts dd .sub{font-size:12px;color:rgba(226,214,193,.66)}
 .facts dd .f-hours{display:block;margin-top:2px;font-size:11.5px;letter-spacing:.01em;color:rgba(226,214,193,.58)}
+
+/* ── 모델하우스 주소 — 어르신도 한눈에 읽도록 크게·굵게 ── */
+.facts > .fact--addr{
+  display:block;margin:8px -8px 2px;padding:12px 13px 13px;border-top:0;border-radius:13px;
+  background:linear-gradient(152deg,rgba(201,169,110,.18),rgba(201,169,110,.05));
+  box-shadow:inset 0 0 0 1px rgba(201,169,110,.38);
+}
+.facts > .fact--addr dt{font-size:12px;font-weight:700;letter-spacing:.1em;color:#E3C894}
+.facts > .fact--addr dd{margin-top:4px;font-size:18px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:#FFFFFF}
+.facts > .fact--addr dd .addr-note{display:block;margin-top:2px;font-size:14px;font-weight:700;letter-spacing:0;color:rgba(246,236,217,.94)}
+.facts > .fact--addr dd .f-hours{display:block;margin-top:5px;font-size:14px;font-weight:700;letter-spacing:0;color:rgba(238,226,202,.9)}
 .site-acts{position:relative;display:grid;gap:8px}
 .btn{
   display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:14px;
@@ -307,7 +318,7 @@ a{color:inherit}
         <div><dt>입지</dt><dd>7호선 상동역 1번 출구 초역세권</dd></div>
         <div><dt>규모</dt><dd>총 1,859세대</dd></div>
         <div><dt>계약금</dt><dd>5% <span class="sub">(1차 1,000만 원)</span></dd></div>
-        <div><dt>모델하우스</dt><dd>부천시 원미구 상동 529-38 <span class="sub">(부천영상문화단지)</span><span class="f-hours">매일 10:00~17:30 · 사전 방문예약제</span></dd></div>
+        <div class="fact--addr"><dt>모델하우스</dt><dd><span class="addr-main">부천시 원미구 상동 529-38</span><span class="addr-note">부천영상문화단지</span><span class="f-hours">매일 10:00~17:30 · 사전 방문예약제</span></dd></div>
       </dl>
       <div class="map-acts">
         <a class="btn btn--map" data-naver-link href="https://map.naver.com/p/search/%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EA%B2%AC%EB%B3%B8%EC%A3%BC%ED%83%9D" target="_blank" rel="noopener" aria-label="네이버지도로 모델하우스 위치 열기">
