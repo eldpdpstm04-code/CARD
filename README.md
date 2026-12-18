@@ -9,12 +9,12 @@
 | --- | --- | --- |
 | `index.html` | https://card.bunyanghomeflix.kr/ | 통합 명함 (현재 1개 현장) |
 | `sangdong/index.html` | https://card.bunyanghomeflix.kr/sangdong/ | 상동역 전용 명함 — 상단 골드 배지 + `메인 현장` 표식 |
-| `og-card-v3.jpg` | https://card.bunyanghomeflix.kr/og-card-v3.jpg | 카톡·문자 링크 공유 썸네일 (`og:image`, 1200×630) — 하단 골드 「👆 명함을 눌러 전화 · 길찾기 바로 연결」 배너 · `og-card.jpg`는 같은 내용의 예전 주소용 사본 |
-| `sangdong/og-sangdong-v3.jpg` | https://card.bunyanghomeflix.kr/sangdong/og-sangdong-v3.jpg | 상동역 페이지 공유 썸네일 (1200×630) · `og-sangdong.jpg`는 예전 주소용 사본 |
+| `og-card-v4.jpg` | https://card.bunyanghomeflix.kr/og-card-v4.jpg | 카톡·문자 링크 공유 썸네일 (`og:image`, 1200×630) — 오른쪽 현장 패널에 계약금 2.5% · 초기비용 3,000만 원대 · 계약 시 황금열쇠 증정 · 하단 골드 「👆 명함을 눌러 전화 · 길찾기 바로 연결」 배너 · `og-card.jpg`는 같은 내용의 예전 주소용 사본 (v2·v3 파일은 카톡 캐시된 예전 링크용으로 남겨 둠) |
+| `sangdong/og-sangdong-v4.jpg` | https://card.bunyanghomeflix.kr/sangdong/og-sangdong-v4.jpg | 상동역 페이지 공유 썸네일 (1200×630) · `og-sangdong.jpg`는 예전 주소용 사본 |
 | `CNAME` | — | `card.bunyanghomeflix.kr` |
 | `src/card.tpl.html` | — | 두 페이지의 공통 원본 템플릿 (`<!--#IF SANGDONG-->` 블록이 전용 버전에만 들어감) |
 | `build.py` | — | 템플릿 → 단일 HTML 빌드 (Pretendard·Noto Serif 서브셋 + 로고 Base64, og 메타 주소) |
-| `image/card_img.tpl.html` · `image/og.tpl.html` · `image/build_images.py` | — | 명함 이미지(1080×1560, 내용이 길면 1620)·공유 카드(1200×630) 렌더링 스크립트와 원본 |
+| `image/card_img.tpl.html` · `image/og.tpl.html` · `image/build_images.py` | — | 명함 이미지(1080×1560, 내용이 길면 1620 → 1680)·공유 카드(1200×630) 렌더링 스크립트와 원본 |
 | `qa.py` | — | Playwright 검수 (390/360/1280 렌더링, 넘침·콘솔·링크·vCard 다운로드) |
 | `assets/lottecastle_castle_gold.png` | — | 롯데캐슬 공식 골드 로고 (lottecastle.co.kr 브랜드 스토리 페이지 원본) |
 | `qa/` | — | 검수 스크린샷·캡처된 vCard |
@@ -31,9 +31,9 @@ LD_LIBRARY_PATH=/workspace/work/root/usr/lib/x86_64-linux-gnu \
 
 - **배포 주소(`https` 전환 등)** — `build.py` 맨 위 `SITE_ORIGIN` 한 줄만 고치면 `og:url`·`og:image`·
   canonical·vCard에 저장되는 명함 주소가 두 페이지 모두에서 함께 바뀐다.
-- **공유 썸네일** — `image/og.tpl.html` 수정 후 `image/build_images.py` 실행 (v3 파일과 예전 주소 사본을 함께 갱신).
+- **공유 썸네일** — `image/og.tpl.html` 수정 후 `image/build_images.py` 실행 (v4 파일과 예전 주소 사본을 함께 갱신).
   카톡은 한 번 공유한 링크의 og:image를 캐시하므로, 썸네일을 바꿀 때는 `build.py` 의 `OG_PATH` 를
-  `og-card-v4.jpg` 처럼 새 파일명으로 올리고 다시 푸시한다(`?v=` 쿼리보다 파일명 변경이 확실하다).
+  `og-card-v5.jpg` 처럼 새 파일명으로 올리고 다시 푸시한다(`?v=` 쿼리보다 파일명 변경이 확실하다).
 - **공유 카드 문구** — 제목(`og:title`·`twitter:title`·`<title>`)과 설명(`og:description`·`twitter:description`·`<meta name="description">`)
   모두 `build.py` 의 `TITLE`·`DESC` 한 값으로 통일. 설명을 세 곳에 같이 쓰는 이유는 삼성 문자(RCS) 앱이
   og:description 대신 `<meta name="description">` 을 읽어가기 때문.
@@ -66,12 +66,13 @@ HTTPS가 켜지면 `build.py`의 `SITE_ORIGIN`을 `https://…`로 바꾸고 다
 - 이름/직함: 소지훈 팀장 · 소속: 분양홈플릭스 (소유팩토리)
 - 휴대폰 010-7727-9915 / 현장 대표 1668-2927 — 표시 + `tel:`·`sms:` 원터치
 - 연락처 저장: JavaScript Blob으로 `.vcf` 생성 (두 번호·유튜브·명함 URL 포함)
-- 현장: 상동역 롯데캐슬 시그니처 — 7호선 상동역 1번 출구 초역세권 · 총 1,859세대 · 계약금 5%(1차 1,000만 원)
+- 현장: 상동역 롯데캐슬 시그니처 — 7호선 상동역 1번 출구 초역세권 · 총 1,859세대 · **계약금 2.5%(1차 1,000만 원 · 30일 내 잔액)** · **초기비용 3,000만 원대로 입주 시까지** · **계약 시 황금열쇠 증정** (2026-12-18 조건 변경, 웹·이미지·공유카드 공통)
 - 모델하우스(견본주택): 부천시 원미구 상동 529-38 (부천영상문화단지) · 매일 10:00~17:30 · 사전 방문예약제
   — 현장 카드 요약 행 + 네이버지도/카카오맵 버튼 2개, vCard `ADR`·`NOTE`에도 저장
-  - **주소는 어르신 고객도 한눈에 읽도록 강조한다** (2026-12-16 적용) — 웹 명함: `18px/800 #FFFFFF`, 금색 테두리 박스 안에 `부천영상문화단지`·`매일 10:00~17:30 · 사전 방문예약제` 각 `14px/700`. 이미지 명함: `37px/800 #FFFFFF`(부천영상문화단지 `24px`, 운영시간 `22px`) — 캔버스 1080×1620. 글자를 더 키우면 `image/build_images.py` 의 `CARD_HEIGHTS` 안에서 자동으로 높이가 잡힌다.
+  - **주소는 어르신 고객도 한눈에 읽도록 강조한다** (2026-12-16 적용) — 웹 명함: `18px/800 #FFFFFF`, 금색 테두리 박스 안에 `부천영상문화단지`·`매일 10:00~17:30 · 사전 방문예약제` 각 `14px/700`. 이미지 명함: `37px/800 #FFFFFF`(부천영상문화단지 `24px`, 운영시간 `22px`) — 캔버스 1080×1680(2026-12-18 분양 조건 2줄 추가로 1620 → 1680). 글자를 더 키우면 `image/build_images.py` 의 `CARD_HEIGHTS` 안에서 자동으로 높이가 잡힌다.
+  - **변경 분양 조건 강조** (2026-12-18) — 웹 명함: `.fact--deal`(값 `17px/800 #F8E4B9` + 아래 설명 `11.5px`) 두 줄과 `.fact--gift` 골드 바(`계약 시 황금열쇠 증정`). 이미지 명함: `.deal-v` `31px/800`, `.gift` 골드 바 `30px/800`. 공유 카드: 오른쪽 패널 `.site-deals`(`b` `27px/800`, 설명 `13.5px`)와 `.gift` 알약(`20px/800`).
   - 네이버지도 `map.naver.com/p/search/상동역 롯데캐슬 시그니처 견본주택` (장소 카드로 바로 열림)
   - 카카오맵 `map.kakao.com/link/map/상동역 롯데캐슬 시그니처 견본주택,37.5077705,126.7443432`
 - 푸터: 소유팩토리 | 대표 소지훈 | 사업자등록번호 761-29-01819
-- 공유 메타: `og:type=website`, `og:title`(👆 명함을 눌러 주세요 | …)·`og:description`(전화 · 문자 · 모델하우스 길찾기 바로 연결)·`og:url`·`og:image`(1200×630, `-v3` 파일),
+- 공유 메타: `og:type=website`, `og:title`(👆 명함을 눌러 주세요 | …)·`og:description`(전화 · 문자 · 모델하우스 길찾기 바로 연결)·`og:url`·`og:image`(1200×630, `-v4` 파일),
   `twitter:card=summary_large_image` — 카톡은 og를, X·일부 메신저는 twitter를 읽는다.

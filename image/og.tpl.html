@@ -50,7 +50,7 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
 .touchhint .hand{font-size:34px;line-height:1}
 .telrow .num{font-size:82px;font-weight:700;line-height:1.04;letter-spacing:0;color:#FBF5EA;font-variant-numeric:tabular-nums}
 
-.right{flex:0 0 380px;width:380px;position:relative;padding:22px 22px 20px;border-radius:20px;
+.right{flex:0 0 410px;width:410px;position:relative;padding:18px 20px 18px;border-radius:20px;
   border:1px solid rgba(201,169,110,.32);
   background:linear-gradient(168deg,rgba(30,54,80,.95),rgba(11,24,38,.96));
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
@@ -58,12 +58,24 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
   background:radial-gradient(58% 58% at 50% 46%,rgba(201,169,110,.18),transparent 70%)}
 .site-tag{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
   background:linear-gradient(135deg,#EBDAB8,#CBAA70);color:#12263B;font-size:15px;font-weight:800;letter-spacing:.1em}
-.site-logo{position:relative;width:196px;height:auto;margin:14px 0 8px}
-.site-name{position:relative;font-family:'Serif',serif;font-weight:400;font-size:34px;line-height:1.28;color:#F6ECD8}
-.site-en{position:relative;margin-top:8px;font-size:12px;letter-spacing:.24em;color:rgba(201,169,110,.72)}
-.site-facts{position:relative;margin-top:16px;width:100%;border-top:1px dashed rgba(201,169,110,.3);padding-top:14px;
-  display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:600;color:#F1E8D6}
-.site-facts .dot{width:4px;height:4px;border-radius:50%;background:rgba(201,169,110,.6)}
+.site-logo{position:relative;width:172px;height:auto;margin:9px 0 5px}
+.site-name{position:relative;font-family:'Serif',serif;font-weight:400;font-size:32px;line-height:1.24;color:#F6ECD8}
+.site-en{position:relative;margin-top:5px;font-size:11px;letter-spacing:.24em;color:rgba(201,169,110,.72)}
+.site-meta{position:relative;margin-top:7px;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(226,214,193,.66)}
+
+/* ── 변경 분양 조건 — 계약금 2.5% · 초기비용 · 계약 시 황금열쇠 증정 ── */
+.site-deals{position:relative;margin-top:10px;width:100%;border-top:1px dashed rgba(201,169,110,.3);padding-top:9px;
+  display:flex;flex-direction:column;gap:6px;text-align:left}
+.deal{display:flex;align-items:baseline;gap:10px}
+.deal .dk{flex:0 0 66px;font-size:14.5px;font-weight:700;letter-spacing:.04em;color:rgba(201,169,110,.94)}
+.deal .dv{min-width:0;font-size:13.5px;line-height:1.25;color:rgba(232,220,198,.86)}
+.deal .dv b{font-size:27px;font-weight:800;letter-spacing:-.01em;color:#F8E4B9}
+.deal .dv small{font-size:13.5px;font-weight:500;letter-spacing:-.01em;color:rgba(232,220,198,.84)}
+.gift{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;padding:7px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#F0E0BF,#D6B680 58%,#C8A463);color:#12263B;
+  font-size:20px;font-weight:800;letter-spacing:-.005em;
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.55)}
+.gift svg{width:20px;height:20px;flex:0 0 auto}
 
 /* 푸터 — 카톡 둥근 모서리에 잘리지 않도록 아래 여백 확보 */
 .foot{position:relative;z-index:2;flex:0 0 auto;margin:0 56px 28px;padding-top:12px;border-top:1px solid rgba(201,169,110,.18);
@@ -96,10 +108,17 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
       <img class="site-logo" src="{{LOGO}}" alt="LOTTE CASTLE">
       <div class="site-name">상동역 롯데캐슬 시그니처</div>
       <div class="site-en">LOTTE CASTLE SIGNATURE</div>
-      <div class="site-facts">
-        <span>초역세권</span><span class="dot"></span>
-        <span>1,859세대</span><span class="dot"></span>
-        <span>계약금 5%</span>
+      <div class="site-meta">7호선 상동역 초역세권 · 총 1,859세대</div>
+      <div class="site-deals">
+        <div class="deal">
+          <span class="dk">계약금</span>
+          <span class="dv"><b>2.5%</b> <small>(1차 1,000만 원 · 30일 내 잔액)</small></span>
+        </div>
+        <div class="deal">
+          <span class="dk">초기비용</span>
+          <span class="dv"><b>3,000만 원대로</b> <small>입주 시까지</small></span>
+        </div>
+        <div class="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21"/><path d="M17 12v4"/><path d="M20 12v3.5"/></svg>계약 시 황금열쇠 증정</div>
       </div>
     </div>
   </div>

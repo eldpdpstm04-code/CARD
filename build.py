@@ -33,7 +33,7 @@ VARIANTS = {
         'DESC': '전화 · 문자 · 모델하우스 길찾기 바로 연결',
         'SITE_TAG': '분양 중',
         'PAGE_PATH': '/',
-        'OG_PATH': '/og-card-v3.jpg',
+        'OG_PATH': '/og-card-v4.jpg',
         'OG_ALT': '분양홈플릭스 소지훈 팀장 모바일 명함 — 010-7727-9915 · 1668-2927',
     },
     'sangdong/index.html': {
@@ -42,7 +42,7 @@ VARIANTS = {
         'DESC': '전화 · 문자 · 모델하우스 길찾기 바로 연결',
         'SITE_TAG': '메인 현장 · 분양 중',
         'PAGE_PATH': '/sangdong/',
-        'OG_PATH': '/sangdong/og-sangdong-v3.jpg',
+        'OG_PATH': '/sangdong/og-sangdong-v4.jpg',
         'OG_ALT': '상동역 롯데캐슬 시그니처 분양 — 소지훈 팀장 010-7727-9915',
     },
 }

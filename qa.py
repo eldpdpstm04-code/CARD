@@ -84,6 +84,26 @@ with sync_playwright() as p:
             body_text = page.inner_text('body')
             check('모델하우스' in body_text and '상동 529-38' in body_text, '모델하우스 주소 행')
             check('10:00~17:30' in body_text and '사전 방문예약제' in body_text, '모델하우스 운영시간')
+
+            # 변경 분양 조건 — 계약금 2.5% · 초기비용 3,000만 원대 · 계약 시 황금열쇠 증정
+            check('2.5%' in body_text and '(1차 1,000만 원 · 30일 내 잔액)' in body_text, '계약금 2.5% (1차 1,000만 원 · 30일 내 잔액)')
+            check('3,000만 원대로' in body_text and '입주 시까지' in body_text, '초기비용 3,000만 원대로 입주 시까지')
+            check('계약 시 황금열쇠 증정' in body_text, '계약 시 황금열쇠 증정')
+            check('계약금 5%' not in body_text and '5% (' not in body_text, '기존 계약금 5% 문구 없음')
+            deals = page.evaluate("""() => {
+                const site = document.querySelector('.site').getBoundingClientRect();
+                return [...document.querySelectorAll('.fact--deal, .fact--gift')].map(e => {
+                    const r = e.getBoundingClientRect();
+                    const dd = e.querySelector('dd');
+                    return {
+                        text: e.innerText.replace(/\\s+/g, ' ').trim(),
+                        inside: r.left >= site.left - 0.5 && r.right <= site.right + 0.5 && r.top >= site.top - 0.5 && r.bottom <= site.bottom + 0.5,
+                        clipped: dd ? (dd.scrollWidth > dd.clientWidth + 1) : false,
+                    };
+                });
+            }""")
+            check(len(deals) == 3 and all(d['inside'] and not d['clipped'] for d in deals),
+                  f"분양 조건 3줄이 현장 카드 안에 잘림 없이 표시 ({deals})")
             naver = page.evaluate("() => document.querySelector('[data-naver-link]').href")
             kakao = page.evaluate("() => document.querySelector('[data-kakao-link]').href")
             check(naver.startswith('https://map.naver.com/p/search/') and '%EC%83%81%EB%8F%99' in naver, f'네이버지도 링크 = {naver[:70]}…')
@@ -118,9 +138,9 @@ with sync_playwright() as p:
             check(meta.get('description') == promo, f"meta description = {meta.get('description')}")
             check('초역' not in (meta.get('og:description') or '') and '7호선' not in (meta.get('og:description') or ''), 'og:description 에 기존 현장 문구 없음')
             check('초역' not in (meta.get('description') or '') and '7호선' not in (meta.get('description') or ''), 'meta description 에 기존 현장 문구 없음')
-            og_expect = ('http://card.bunyanghomeflix.kr/sangdong/og-sangdong-v3.jpg' if pname == 'sangdong'
-                         else 'http://card.bunyanghomeflix.kr/og-card-v3.jpg')
-            check(meta.get('og:image') == og_expect, f"og:image 캐시 무효화(v3) = {meta.get('og:image')}")
+            og_expect = ('http://card.bunyanghomeflix.kr/sangdong/og-sangdong-v4.jpg' if pname == 'sangdong'
+                         else 'http://card.bunyanghomeflix.kr/og-card-v4.jpg')
+            check(meta.get('og:image') == og_expect, f"og:image 캐시 무효화(v4) = {meta.get('og:image')}")
             check(meta.get('twitter:image') == meta.get('og:image'), 'twitter:image = og:image')
             check(meta.get('og:title') == title, f"og:title = {meta.get('og:title')}")
             check(meta.get('twitter:title') == title, 'twitter:title = og:title')
