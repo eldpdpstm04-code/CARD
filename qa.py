@@ -109,9 +109,11 @@ with sync_playwright() as p:
                   f"분양 조건 3줄이 현장 카드 안에 잘림 없이 표시 ({deals})")
             naver = page.evaluate("() => document.querySelector('[data-naver-link]').href")
             kakao = page.evaluate("() => document.querySelector('[data-kakao-link]').href")
-            check(naver == 'https://map.naver.com/p/?c=14109224.4494,4510216.9548,17,0,0,0,dh', f'네이버지도 링크 = 좌표(영상문화단지 공영주차장) {naver}')
-            check(kakao.startswith('https://map.kakao.com/link/map/') and kakao.endswith('37.5084488,126.7453197')
+            check(naver == 'https://map.naver.com/p/?c=14109238.5870,4510068.0927,17,0,0,0,dh', f'네이버지도 링크 = 좌표(모델하우스 빨간 점) {naver}')
+            check(kakao.startswith('https://map.kakao.com/link/map/') and kakao.endswith('37.5073880,126.7454467')
                   and '%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4' in kakao, f'카카오맵 링크 = {kakao[-60:]}')
+            check(all(s not in naver + kakao for s in ('37.5084488', '126.7453197', '14109224.4494', '4510216.9548')),
+                  '예전 좌표(공영주차장 37.5084488,126.7453197) 없음')
             check('37.5077705' not in naver + kakao and '126.7443432' not in naver + kakao, '예전 좌표(37.5077705,126.7443432) 없음')
             check(page.evaluate("() => [...document.querySelectorAll('.btn--map')].every(a => a.target === '_blank' && a.rel.includes('noopener'))"), '지도 버튼 새 창 + noopener')
             check(page.locator('.btn--map').count() == 2, f"지도 버튼 2개 (실제 {page.locator('.btn--map').count()})")
