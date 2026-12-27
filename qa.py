@@ -11,6 +11,7 @@
 """
 import pathlib
 import re
+from urllib.parse import quote
 
 from playwright.sync_api import sync_playwright
 
@@ -24,6 +25,22 @@ PAGES = [
     ('sangdong', ROOT / 'sangdong' / 'index.html'),
 ]
 VIEWPORTS = [('mobile', 390, 844), ('small', 360, 800), ('desktop', 1280, 900)]
+
+# 네이버지도 — 모델하우스 빨간 점 좌표 37.5073880,126.7454467 에 핀 + 라벨
+NAVER_LAT, NAVER_LNG = '37.5073880', '126.7454467'
+NAVER_NAME = '상동역 롯데캐슬 시그니처 모델하우스'
+NAVER_APP_NAME = 'https://card.bunyanghomeflix.kr'
+NAVER_ENC = quote(NAVER_NAME, safe='')
+NAVER_WEB = f'https://map.naver.com/p/?title={NAVER_ENC}&lng={NAVER_LNG}&lat={NAVER_LAT}&zoom=16&type=0'
+_q = f'lat={NAVER_LAT}&lng={NAVER_LNG}&name={NAVER_ENC}&appname={quote(NAVER_APP_NAME, safe="")}'
+NAVER_NMAP = 'nmap://place?' + _q
+NAVER_INTENT = ('intent://place?' + _q + '#Intent;scheme=nmap;action=android.intent.action.VIEW;'
+                'category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;'
+                'S.browser_fallback_url=' + quote(NAVER_WEB, safe='') + ';end')
+UA_ANDROID = ('Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) '
+              'Chrome/131.0.0.0 Mobile Safari/537.36')
+UA_IOS = ('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 '
+          '(KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1')
 
 fails = []
 
@@ -108,8 +125,18 @@ with sync_playwright() as p:
             check(len(deals) == 3 and all(d['inside'] and not d['clipped'] for d in deals),
                   f"분양 조건 3줄이 현장 카드 안에 잘림 없이 표시 ({deals})")
             naver = page.evaluate("() => document.querySelector('[data-naver-link]').href")
+            naver_attr = page.evaluate("() => document.querySelector('[data-naver-link]').getAttribute('href')")
             kakao = page.evaluate("() => document.querySelector('[data-kakao-link]').href")
-            check(naver == 'https://map.naver.com/p/?c=14109238.5870,4510068.0927,17,0,0,0,dh', f'네이버지도 링크 = 좌표(모델하우스 빨간 점) {naver}')
+            check(naver == NAVER_WEB and naver_attr == NAVER_WEB, f'네이버지도 링크 = 핀+라벨 웹 지도(좌표 {NAVER_LAT},{NAVER_LNG})')
+            check(f'lat={NAVER_LAT}' in naver and f'lng={NAVER_LNG}' in naver and f'title={NAVER_ENC}' in naver,
+                  '네이버지도 웹 링크에 위도·경도·라벨(모델하우스) 포함')
+            check('14109238' not in naver and '/p/?c=' not in naver, '예전 중심 좌표 링크(c=14109238…) 없음')
+            naver_app = page.evaluate("() => window.__CARD.naverApp")
+            check(naver_app.get('nmap') == NAVER_NMAP, f"앱 딥링크(iOS) nmap://place?lat=…&lng=…&name=…&appname=… {str(naver_app.get('nmap'))[:64]}…")
+            check(naver_app.get('intent') == NAVER_INTENT and 'S.browser_fallback_url=' + quote(NAVER_WEB, safe='') + ';end' in naver_app.get('intent', ''),
+                  '앱 딥링크(Android) intent://place?… ;scheme=nmap ;package=com.nhn.android.nmap ;browser_fallback_url=웹 지도 핀 ;end')
+            check(NAVER_ENC in naver_app.get('nmap', '') and 'appname=https%3A%2F%2Fcard.bunyanghomeflix.kr' in naver_app.get('intent', ''),
+                  '네이버 앱 링크 라벨=상동역 롯데캐슬 시그니처 모델하우스 · appname=card.bunyanghomeflix.kr')
             check(kakao.startswith('https://map.kakao.com/link/map/') and kakao.endswith('37.5073880,126.7454467')
                   and '%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4' in kakao, f'카카오맵 링크 = {kakao[-60:]}')
             check(all(s not in naver + kakao for s in ('37.5084488', '126.7453197', '14109224.4494', '4510216.9548')),
@@ -183,6 +210,86 @@ with sync_playwright() as p:
             page.wait_for_timeout(450)
             page.screenshot(path=str(OUT / f'{pname}_{vname}_toast.png'))
             ctx.close()
+
+        # ── 네이버지도 버튼: 기기별 클릭 동작 ──────────────────────────────
+        src = path.as_uri()
+        print(f'\n[{pname} / 네이버지도 기기별 클릭]')
+
+        # Android — 같은 탭에서 intent:// 로 이동(앱에서 핀+라벨), 앱 없으면 browser_fallback_url
+        ctx = browser.new_context(viewport={'width': 390, 'height': 844}, user_agent=UA_ANDROID, is_mobile=True, has_touch=True)
+        page = ctx.new_page()
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(src, wait_until='load')
+        page.evaluate("() => { window.__navs = []; window.__CARD.openUrl = function (u) { window.__navs.push(u); }; }")
+        page.click('[data-naver-link]')
+        page.wait_for_timeout(200)
+        navs = page.evaluate('() => window.__navs.slice()')
+        check(navs == [NAVER_INTENT], f'Android 클릭 → intent://place (핀+라벨, scheme=nmap) 즉시 호출 {str(navs)[:70]}…')
+        check(page.url == src and not errors, f'Android 클릭 — 같은 탭에서 이동(새 탭 없음), JS 오류 0 ({errors})')
+        page.wait_for_timeout(1600)
+        navs = page.evaluate('() => window.__navs.slice()')
+        check(navs == [NAVER_INTENT, NAVER_WEB], 'Android 앱이 안 열림(화면 그대로) → 1.5초 뒤 웹 지도 핀으로 폴백')
+        page2 = ctx.new_page()
+        page2.goto(src, wait_until='load')
+        page2.evaluate("""() => {
+            window.__navs = [];
+            window.__CARD.openUrl = function (u) { window.__navs.push(u); };
+            Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return window.__hidden ? 'hidden' : 'visible'; } });
+        }""")
+        page2.click('[data-naver-link]')
+        page2.evaluate("() => { window.__hidden = true; document.dispatchEvent(new Event('visibilitychange')); }")
+        page2.wait_for_timeout(1800)
+        navs2 = page2.evaluate('() => window.__navs.slice()')
+        check(navs2 == [NAVER_INTENT], 'Android 앱이 열려 화면이 숨겨지면 → 웹 폴백 안 함')
+        page2.close()
+        ctx.close()
+
+        # iOS — nmap:// 즉시 호출, 앱이 안 열려 화면이 그대로면 1.5초 뒤 웹 지도 핀으로 폴백
+        ctx = browser.new_context(viewport={'width': 390, 'height': 844}, user_agent=UA_IOS, is_mobile=True, has_touch=True)
+        page = ctx.new_page()
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(src, wait_until='load')
+        page.evaluate("() => { window.__navs = []; window.__CARD.openUrl = function (u) { window.__navs.push(u); }; }")
+        page.click('[data-naver-link]')
+        page.wait_for_timeout(200)
+        navs = page.evaluate('() => window.__navs.slice()')
+        check(navs == [NAVER_NMAP], f'iOS 클릭 → nmap://place 즉시 호출 {str(navs)[:64]}…')
+        page.wait_for_timeout(1700)
+        navs = page.evaluate('() => window.__navs.slice()')
+        check(navs == [NAVER_NMAP, NAVER_WEB], 'iOS 앱 미설치/미실행(화면 그대로) → 1.5초 뒤 웹 지도 핀으로 폴백')
+        check(page.url == src and not errors, f'iOS 클릭 — 같은 탭, JS 오류 0 ({errors})')
+
+        page2 = ctx.new_page()
+        page2.goto(src, wait_until='load')
+        page2.evaluate("""() => {
+            window.__navs = [];
+            window.__CARD.openUrl = function (u) { window.__navs.push(u); };
+            Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return window.__hidden ? 'hidden' : 'visible'; } });
+        }""")
+        page2.click('[data-naver-link]')
+        page2.evaluate("() => { window.__hidden = true; document.dispatchEvent(new Event('visibilitychange')); }")
+        page2.wait_for_timeout(1800)
+        navs2 = page2.evaluate('() => window.__navs.slice()')
+        check(navs2 == [NAVER_NMAP], 'iOS 앱이 열려 화면이 숨겨지면 → 웹 폴백 안 함')
+        page2.close()
+        ctx.close()
+
+        # 데스크톱 — <a target="_blank"> 기본 동작으로 새 탭에 웹 지도 핀
+        ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
+        ctx.route('https://map.naver.com/**', lambda route: route.fulfill(status=200, content_type='text/html; charset=utf-8', body='<title>naver stub</title>'))
+        page = ctx.new_page()
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(src, wait_until='load')
+        with ctx.expect_page() as pop_info:
+            page.click('[data-naver-link]')
+        popup = pop_info.value
+        popup.wait_for_load_state('domcontentloaded')
+        check(popup.url == NAVER_WEB, f'데스크톱 클릭 → 새 탭으로 웹 지도 핀 {popup.url[:96]}')
+        check(page.url == src and not errors, f'데스크톱 — 원래 탭 그대로, JS 오류 0 ({errors})')
+        ctx.close()
 
     browser.close()
 

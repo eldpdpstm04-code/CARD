@@ -349,7 +349,7 @@ a{color:inherit}
         <div class="fact--addr"><dt>모델하우스</dt><dd><span class="addr-main">경기도 부천시 원미구 길주로 1 <span class="nw">(상동 529-2)</span></span><span class="addr-note">영상문화단지 (야인 공영주차장 내)</span><span class="addr-sub">7호선 삼산체육관역 5번 출구에서 200m 지점</span><span class="f-hours">매일 10:00~17:30 · 사전 방문예약제</span></dd></div>
       </dl>
       <div class="map-acts">
-        <a class="btn btn--map" data-naver-link href="https://map.naver.com/p/?c=14109238.5870,4510068.0927,17,0,0,0,dh" target="_blank" rel="noopener" aria-label="네이버지도로 모델하우스 위치 열기">
+        <a class="btn btn--map" data-naver-link href="https://map.naver.com/p/?title=%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4&lng=126.7454467&lat=37.5073880&zoom=16&type=0" target="_blank" rel="noopener" aria-label="네이버지도로 모델하우스 위치 열기">
           <span class="mi mi--naver" aria-hidden="true">N</span>네이버지도
         </a>
         <a class="btn btn--map" data-kakao-link href="https://map.kakao.com/link/map/%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4,37.5073880,126.7454467" target="_blank" rel="noopener" aria-label="카카오맵으로 모델하우스 위치 열기">
@@ -389,7 +389,11 @@ const CARD = {
   siteUrl:    'http://sangdong.bunyanghomeflix.kr/',   // 현장 홈페이지 (https 전환 시 여기만 교체)
   cardUrl:    '{{CARD_ORIGIN}}{{CARD_PATH}}',
   youtubeUrl: 'https://youtube.com/channel/UCKT2OY9xnWJNJCV1qqiMGww',
-  naverUrl:   'https://map.naver.com/p/?c=14109238.5870,4510068.0927,17,0,0,0,dh',   // 모델하우스(빨간 점) 좌표 37.5073880,126.7454467 — 지도만 열기(핀 없음)
+  naverUrl:   'https://map.naver.com/p/?title=%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4&lng=126.7454467&lat=37.5073880&zoom=16&type=0',   // 모델하우스 핀+라벨(웹 지도) — 데스크톱·앱 미설치 폴백
+  naverLat:   '37.5073880',   // 모델하우스(빨간 점) 좌표 — 네이버지도 앱 nmap://place 핀
+  naverLng:   '126.7454467',
+  naverName:  '상동역 롯데캐슬 시그니처 모델하우스',
+  naverAppName: 'https://card.bunyanghomeflix.kr',
   kakaoUrl:   'https://map.kakao.com/link/map/%EC%83%81%EB%8F%99%EC%97%AD%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4,37.5073880,126.7454467',
   mhAddress:  '경기도 부천시 원미구 길주로 1 (상동 529-2, 영상문화단지 야인 공영주차장 내)',
   mhAccess:   '7호선 삼산체육관역 5번 출구에서 200m 지점',
@@ -406,7 +410,36 @@ const CARD = {
 
 document.querySelectorAll('[data-site-link]').forEach(function (a) { a.href = CARD.siteUrl; });
 document.querySelectorAll('[data-yt-link]').forEach(function (a) { a.href = CARD.youtubeUrl; });
-document.querySelectorAll('[data-naver-link]').forEach(function (a) { a.href = CARD.naverUrl; });
+/* 네이버지도 — 앱이 있으면 앱에서 핀+라벨(Android intent / iOS nmap), 없으면 웹 지도 핀으로 */
+CARD.openUrl = function (url) { window.location.href = url; };
+CARD.naverApp = (function () {
+  var enc = encodeURIComponent;
+  var q = 'lat=' + CARD.naverLat + '&lng=' + CARD.naverLng + '&name=' + enc(CARD.naverName) + '&appname=' + enc(CARD.naverAppName);
+  return {
+    nmap:   'nmap://place?' + q,
+    intent: 'intent://place?' + q + '#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=' + enc(CARD.naverUrl) + ';end'
+  };
+})();
+function openNaverMap(e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (!android && !ios) return;   // 데스크톱·기타: <a target="_blank"> 기본 동작(웹 지도 핀)
+  e.preventDefault();
+  var t = setTimeout(function () {                               // 앱이 안 열려 화면이 그대로면(미설치·차단) 웹 지도 핀으로 폴백
+    if (document.visibilityState !== 'hidden') CARD.openUrl(CARD.naverUrl);
+  }, 1500);
+  document.addEventListener('visibilitychange', function onVis() {
+    if (document.visibilityState === 'hidden') { clearTimeout(t); document.removeEventListener('visibilitychange', onVis); }
+  });
+  // Android: 크롬·삼성브라우저에서 intent:// 직접 이동(앱 없으면 browser_fallback_url) / iOS: nmap://
+  CARD.openUrl(android ? CARD.naverApp.intent : CARD.naverApp.nmap);
+}
+document.querySelectorAll('[data-naver-link]').forEach(function (a) {
+  a.href = CARD.naverUrl;
+  a.addEventListener('click', openNaverMap);
+});
 document.querySelectorAll('[data-kakao-link]').forEach(function (a) { a.href = CARD.kakaoUrl; });
 
 function vcardText() {
