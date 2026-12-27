@@ -16,7 +16,7 @@
   downloads/모바일명함_상동역_미리보기.png               390px 웹 명함 캡처 (상동역형)
   downloads/모바일명함_데스크톱_미리보기.png             1280px 웹 명함 캡처
 
-카드 이미지 높이는 내용에 맞춰 정해진다(1560 우선, 넘치면 1620 → 1680). 두 장은 같은 높이를 쓴다.
+카드 이미지 높이는 내용에 맞춰 정해진다(1560 우선, 넘치면 1620 → 1680 → 1740 → 1800 → 1860 → 1920). 두 장은 같은 높이를 쓴다.
 """
 import base64
 import pathlib
@@ -42,7 +42,7 @@ CARD_URL = 'http://card.bunyanghomeflix.kr/'
 SANGDONG_URL = 'http://card.bunyanghomeflix.kr/sangdong/'
 
 # 카드 이미지 후보 높이 — 1560 에서 시작해 내용이 넘치면 1620 으로 늘린다
-CARD_HEIGHTS = (1560, 1620, 1680)
+CARD_HEIGHTS = (1560, 1620, 1680, 1740, 1800, 1860, 1920)
 CARD_W = 1080
 
 VARIANTS = {

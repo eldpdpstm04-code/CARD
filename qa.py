@@ -82,7 +82,10 @@ with sync_playwright() as p:
 
             # 모델하우스 주소 · 지도 링크
             body_text = page.inner_text('body')
-            check('모델하우스' in body_text and '상동 529-38' in body_text, '모델하우스 주소 행')
+            check('모델하우스' in body_text and '경기도 부천시 원미구 길주로 1 (상동 529-2)' in body_text, '모델하우스 주소 행')
+            check('영상문화단지 (야인 공영주차장 내)' in body_text, '모델하우스 위치 문구 — 영상문화단지 (야인 공영주차장 내)')
+            check('7호선 삼산체육관역 5번 출구에서 200m 지점' in body_text, '보조 줄 — 7호선 삼산체육관역 5번 출구에서 200m 지점')
+            check('529-38' not in body_text and '부천영상문화단지' not in body_text, '예전 주소·문구(상동 529-38 / 부천영상문화단지) 없음')
             check('10:00~17:30' in body_text and '사전 방문예약제' in body_text, '모델하우스 운영시간')
 
             # 변경 분양 조건 — 계약금 2.5% · 초기비용 3,000만 원대 · 계약 시 황금열쇠 증정
@@ -106,15 +109,17 @@ with sync_playwright() as p:
                   f"분양 조건 3줄이 현장 카드 안에 잘림 없이 표시 ({deals})")
             naver = page.evaluate("() => document.querySelector('[data-naver-link]').href")
             kakao = page.evaluate("() => document.querySelector('[data-kakao-link]').href")
-            check(naver.startswith('https://map.naver.com/p/search/') and '%EC%83%81%EB%8F%99' in naver, f'네이버지도 링크 = {naver[:70]}…')
-            check(kakao.startswith('https://map.kakao.com/link/map/') and kakao.endswith('37.5077705,126.7443432'), f'카카오맵 링크 = {kakao[-50:]}')
+            check(naver == 'https://map.naver.com/p/?c=14109224.4494,4510216.9548,17,0,0,0,dh', f'네이버지도 링크 = 좌표(영상문화단지 공영주차장) {naver}')
+            check(kakao.startswith('https://map.kakao.com/link/map/') and kakao.endswith('37.5084488,126.7453197')
+                  and '%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4' in kakao, f'카카오맵 링크 = {kakao[-60:]}')
+            check('37.5077705' not in naver + kakao and '126.7443432' not in naver + kakao, '예전 좌표(37.5077705,126.7443432) 없음')
             check(page.evaluate("() => [...document.querySelectorAll('.btn--map')].every(a => a.target === '_blank' && a.rel.includes('noopener'))"), '지도 버튼 새 창 + noopener')
             check(page.locator('.btn--map').count() == 2, f"지도 버튼 2개 (실제 {page.locator('.btn--map').count()})")
 
             # 현장 카드 내부 순서: 모델하우스 주소 → 지도 버튼 2종 → 현장 홈페이지 → 전화문의
             order = page.evaluate("""() => {
                 const all = [...document.querySelectorAll('.site *')];
-                const addr = [...document.querySelectorAll('.facts dd')].find(d => d.textContent.includes('상동 529-38'));
+                const addr = [...document.querySelectorAll('.facts dd')].find(d => d.textContent.includes('길주로 1'));
                 const maps = document.querySelector('.site > .map-acts');
                 const gold = document.querySelector('.site .btn--gold');
                 const phone = document.querySelector('.site .btn--line');
@@ -169,8 +174,8 @@ with sync_playwright() as p:
             check('youtube.com/channel/UCKT2OY9xnWJNJCV1qqiMGww' in text, '유튜브 URL 포함')
             check('card.bunyanghomeflix.kr' in text, '명함 URL 포함')
             check('FN:소지훈 팀장' in text, '이름 표기')
-            check('ADR;TYPE=WORK' in text and '상동 529-38' in text, 'vCard 모델하우스 주소(ADR)')
-            check('NOTE:모델하우스' in text and '10:00~17:30' in text, 'vCard NOTE 운영시간')
+            check('ADR;TYPE=WORK' in text and '경기도 부천시 원미구 길주로 1 (상동 529-2, 영상문화단지 야인 공영주차장 내)' in text, 'vCard 모델하우스 주소(ADR)')
+            check('NOTE:모델하우스' in text and '7호선 삼산체육관역 5번 출구에서 200m 지점' in text and '10:00~17:30' in text, 'vCard NOTE 주소·삼산체육관역 안내·운영시간')
             check(page.locator('#toast').evaluate("e => e.classList.contains('on')"), '저장 안내 토스트 표시')
 
             page.wait_for_timeout(450)
