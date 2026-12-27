@@ -36,7 +36,7 @@ OUT = ROOT / 'out'
 CHROME = '/workspace/work/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell'
 FONT_SANS = WS / 'work' / 'fonts' / 'PretendardVariable.woff2'
 FONT_SERIF = pathlib.Path('/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf')
-LOGO = CARD / 'assets' / 'lottecastle_castle_gold.png'
+LOGO = CARD / 'assets' / 'lottecastle_castle_champagne.png'  # assets/make_champagne_logo.py 로 생성
 
 CARD_URL = 'http://card.bunyanghomeflix.kr/'
 SANGDONG_URL = 'http://card.bunyanghomeflix.kr/sangdong/'

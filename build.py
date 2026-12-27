@@ -16,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 TPL = ROOT / 'src' / 'card.tpl.html'
-LOGO = ROOT / 'assets' / 'lottecastle_castle_gold.png'
+LOGO = ROOT / 'assets' / 'lottecastle_castle_champagne.png'  # 공식 원본(gold_source) 알파에 샴페인 골드 금속 질감 입힘 — assets/make_champagne_logo.py
 FONT_SANS = pathlib.Path('/workspace/work/fonts/PretendardVariable.woff2')
 FONT_SERIF = pathlib.Path('/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf')
 BUILD = ROOT / 'build'

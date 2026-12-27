@@ -5,40 +5,40 @@
 @font-face{font-family:'Serif';src:url(data:font/woff2;base64,{{FONT_SERIF}}) format('woff2');font-weight:400;font-display:block}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{background:#0E1B2D;font-family:'Sans',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
 .card{
   position:relative;display:flex;flex-direction:column;width:1200px;height:630px;overflow:hidden;color:#F2EDE2;
   background:
-    radial-gradient(90% 60% at 10% -12%,rgba(201,169,110,.28),rgba(201,169,110,0) 60%),
-    radial-gradient(70% 55% at 104% 110%,rgba(34,68,102,.62),rgba(7,16,25,0) 62%),
-    linear-gradient(155deg,#172E47 0%,#0F2135 48%,#091521 100%);
+    radial-gradient(90% 60% at 10% -12%,rgba(235,203,146,.26),rgba(235,203,146,0) 60%),
+    radial-gradient(70% 55% at 104% 110%,rgba(52,100,150,.55),rgba(15,30,50,0) 64%),
+    linear-gradient(155deg,#223E64 0%,#1B3153 48%,#14273F 100%);
 }
-.frame{position:absolute;inset:20px;border:1.5px solid rgba(201,169,110,.42);border-radius:20px;pointer-events:none;z-index:1}
-.frame::after{content:'';position:absolute;inset:11px;border:1px solid rgba(201,169,110,.14);border-radius:13px}
+.frame{position:absolute;inset:20px;border:1.7px solid rgba(229,199,144,.55);border-radius:20px;pointer-events:none;z-index:1}
+.frame::after{content:'';position:absolute;inset:11px;border:1px solid rgba(229,199,144,.22);border-radius:13px}
 .ribbon{position:relative;z-index:2;flex:0 0 40px;display:flex;align-items:center;justify-content:center;gap:11px;
   margin:16px 20px 0;border-radius:18px 18px 0 0;
-  background:linear-gradient(135deg,#EBDAB8,#CFAF77 55%,#C19D5B);color:#14273C;font-size:19px;font-weight:800;letter-spacing:.07em}
-.ribbon .dot{width:8px;height:8px;border-radius:50%;background:#14273C}
+  background:linear-gradient(135deg,#F8EBCE 0%,#E5C890 48%,#CEA765 100%);color:#13263D;font-size:19px;font-weight:800;letter-spacing:.07em}
+.ribbon .dot{width:8px;height:8px;border-radius:50%;background:#13263D}
 
 .body{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:stretch;gap:34px;padding:20px 56px 14px;min-height:0}
 .left{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .brand{display:flex;align-items:baseline;gap:16px}
 .brand-mark{font-size:26px;font-weight:800;letter-spacing:.14em;line-height:1}
-.brand-mark .a{color:#C9A96E}
-.brand-mark .b{color:#F4E9D3;margin-left:-.14em}
-.brand-sub{font-size:16px;letter-spacing:.06em;color:rgba(222,206,175,.62)}
+.brand-mark .a{color:#D9BB84}
+.brand-mark .b{color:#F6EBD3;margin-left:-.14em}
+.brand-sub{font-size:16px;letter-spacing:.06em;color:rgba(230,216,190,.78)}
 
 .name{margin-top:12px;display:flex;align-items:flex-end;gap:14px;font-family:'Serif',serif;font-weight:400;
   font-size:96px;line-height:1;letter-spacing:.01em;
-  background:linear-gradient(114deg,#FBEFD6,#E3CA9F 56%,#C9A96E);-webkit-background-clip:text;background-clip:text;color:transparent}
-.name .role{font-family:'Sans',sans-serif;font-size:22px;font-weight:700;letter-spacing:.16em;color:#DCC091;
-  border:1.5px solid rgba(201,169,110,.48);border-radius:9px;padding:6px 12px 5px;margin-bottom:13px;
-  -webkit-text-fill-color:#DCC091;background:none}
+  background:linear-gradient(114deg,#FCF3E0,#EAD4A9 58%,#D5B67F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name .role{font-family:'Sans',sans-serif;font-size:22px;font-weight:700;letter-spacing:.16em;color:#E4C995;
+  border:1.5px solid rgba(229,199,144,.58);border-radius:9px;padding:6px 12px 5px;margin-bottom:13px;
+  -webkit-text-fill-color:#E4C995;background:none}
 
 /* 전화번호 — 카톡 썸네일에서 가장 먼저 읽히도록 크게 */
 .tels{margin-top:18px;display:flex;flex-direction:column;gap:12px}
 .telrow{display:flex;flex-direction:column;gap:5px}
-.telrow .cap{font-size:15px;font-weight:600;letter-spacing:.14em;color:rgba(201,169,110,.9)}
+.telrow .cap{font-size:15px;font-weight:600;letter-spacing:.14em;color:#DFC592}
 
 /* 👆 명함 터치 유도 — 샴페인 골드 알약 배지 */
 .touchhint{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:13px;
@@ -48,40 +48,42 @@ body{background:#070F18;font-family:'Sans',sans-serif;-webkit-font-smoothing:ant
   box-shadow:0 16px 32px -14px rgba(0,0,0,.92), inset 0 2px 0 rgba(255,255,255,.7),
              inset 0 -2px 0 rgba(116,88,38,.22), 0 0 0 3px rgba(235,218,184,.22)}
 .touchhint .hand{font-size:34px;line-height:1}
-.telrow .num{font-size:82px;font-weight:700;line-height:1.04;letter-spacing:0;color:#FBF5EA;font-variant-numeric:tabular-nums}
+.telrow .num{font-size:82px;font-weight:700;line-height:1.04;letter-spacing:0;color:#FCF8EF;font-variant-numeric:tabular-nums}
 
-.right{flex:0 0 410px;width:410px;position:relative;padding:18px 20px 18px;border-radius:20px;
-  border:1px solid rgba(201,169,110,.32);
-  background:linear-gradient(168deg,rgba(30,54,80,.95),rgba(11,24,38,.96));
+.right{flex:0 0 410px;width:410px;position:relative;padding:14px 20px;border-radius:20px;
+  border:1px solid rgba(229,199,144,.45);
+  background:linear-gradient(168deg,rgba(48,84,128,.58),rgba(22,43,70,.58));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.right::after{content:'';position:absolute;top:-40%;left:-10%;width:120%;height:110%;pointer-events:none;
-  background:radial-gradient(58% 58% at 50% 46%,rgba(201,169,110,.18),transparent 70%)}
+.right::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:20px;
+  background:radial-gradient(64% 30% at 50% 23%,rgba(244,216,162,.24),transparent 72%)}
 .site-tag{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
-  background:linear-gradient(135deg,#EBDAB8,#CBAA70);color:#12263B;font-size:15px;font-weight:800;letter-spacing:.1em}
-.site-logo{position:relative;width:172px;height:auto;margin:9px 0 5px}
-.site-name{position:relative;font-family:'Serif',serif;font-weight:400;font-size:32px;line-height:1.24;color:#F6ECD8}
-.site-en{position:relative;margin-top:5px;font-size:11px;letter-spacing:.24em;color:rgba(201,169,110,.72)}
-.site-meta{position:relative;margin-top:7px;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(226,214,193,.66)}
+  background:linear-gradient(135deg,#F7E9C9,#DFC188 55%,#CFA967);color:#13263D;font-size:15px;font-weight:800;letter-spacing:.1em}
+.site-logo{position:relative;width:224px;height:auto;margin:7px 0 4px;
+  filter:drop-shadow(0 0 9px rgba(240,211,156,.45)) drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.site-name{position:relative;font-family:'Serif',serif;font-weight:400;font-size:32px;line-height:1.24;color:#F8EFDD}
+.site-en{position:relative;margin-top:5px;font-size:11px;letter-spacing:.24em;color:rgba(229,199,144,.88)}
+.site-meta{position:relative;margin-top:7px;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(236,225,205,.82)}
 
 /* ── 변경 분양 조건 — 계약금 2.5% · 초기비용 · 계약 시 황금열쇠 증정 ── */
-.site-deals{position:relative;margin-top:10px;width:100%;border-top:1px dashed rgba(201,169,110,.3);padding-top:9px;
+.site-deals{position:relative;margin-top:8px;width:100%;border-top:1px dashed rgba(229,199,144,.34);padding-top:8px;
   display:flex;flex-direction:column;gap:6px;text-align:left}
 .deal{display:flex;align-items:baseline;gap:10px}
-.deal .dk{flex:0 0 66px;font-size:14.5px;font-weight:700;letter-spacing:.04em;color:rgba(201,169,110,.94)}
-.deal .dv{min-width:0;font-size:13.5px;line-height:1.25;color:rgba(232,220,198,.86)}
-.deal .dv b{font-size:27px;font-weight:800;letter-spacing:-.01em;color:#F8E4B9}
-.deal .dv small{font-size:13.5px;font-weight:500;letter-spacing:-.01em;color:rgba(232,220,198,.84)}
+.deal .dk{flex:0 0 66px;font-size:14.5px;font-weight:700;letter-spacing:.04em;color:#DFC592}
+.deal .dv{min-width:0;font-size:13.5px;line-height:1.25;color:rgba(240,229,208,.88)}
+.deal .dv b{font-size:27px;font-weight:800;letter-spacing:-.01em;color:#FBE9C3}
+.deal .dv small{font-size:13.5px;font-weight:500;letter-spacing:-.01em;color:rgba(240,229,208,.86)}
 .gift{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;padding:7px 12px;border-radius:999px;
-  background:linear-gradient(135deg,#F0E0BF,#D6B680 58%,#C8A463);color:#12263B;
+  background:linear-gradient(135deg,#F7E9C9,#E3C68F 58%,#CFA967);color:#12263B;
   font-size:20px;font-weight:800;letter-spacing:-.005em;
   box-shadow:0 10px 20px -12px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.55)}
 .gift svg{width:20px;height:20px;flex:0 0 auto}
 
 /* 푸터 — 카톡 둥근 모서리에 잘리지 않도록 아래 여백 확보 */
-.foot{position:relative;z-index:2;flex:0 0 auto;margin:0 56px 28px;padding-top:12px;border-top:1px solid rgba(201,169,110,.18);
+.foot{position:relative;z-index:2;flex:0 0 auto;margin:0 56px 28px;padding-top:12px;border-top:1px solid rgba(229,199,144,.26);
   display:flex;align-items:center;justify-content:space-between;gap:12px}
-.foot p{font-size:14px;letter-spacing:.03em;color:rgba(216,206,190,.62)}
-.foot .u{font-size:14px;letter-spacing:.04em;color:rgba(201,169,110,.8);font-variant-numeric:tabular-nums}
+.foot p{font-size:14px;letter-spacing:.03em;color:rgba(224,214,198,.68)}
+.foot .u{font-size:14px;letter-spacing:.04em;color:#D9BB84;font-variant-numeric:tabular-nums}
 </style></head>
 <body>
 <div class="card">
